@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Reminder texts</title>
+<style>
+:root{--bg:#2a0c1c;--card:#3a1428;--line:#6b2a4c;--pink:#f7a8c8;--gold:#e8c27a;--ink:#fbeef4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Georgia,serif;padding:18px 14px 60px}
+main{max-width:560px;margin:0 auto}h1{font-size:26px;color:var(--gold);margin:4px 0 2px;text-align:center}
+.sub{text-align:center;color:var(--pink);margin:0 0 6px}.how{text-align:center;font-size:15px;opacity:.85;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 14px}
+.card.done{opacity:.55}.nm{font-size:19px;font-weight:bold}.ph{font-size:14px;opacity:.8}
+.msg{white-space:pre-line;font-size:15px;background:rgba(0,0,0,.18);border-radius:10px;padding:10px;margin:10px 0}
+a.btn{display:block;text-align:center;text-decoration:none;font-weight:bold;color:#2a0c1c;background:linear-gradient(#f3d9a0,#d9a94e);border-radius:999px;padding:13px;font-size:18px}
+.card.done a.btn{background:#8a7a80;color:#fff}.prog{text-align:center;color:var(--gold);margin:0 0 14px;font-weight:bold}
+.empty{text-align:center;padding:40px 10px}
+</style>
+</head>
+<body><main id="m"></main>
+<script>
+const m=document.getElementById('m'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let d=null;try{const b=location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/');d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))))}catch(e){}
+if(!d||!d.l){m.innerHTML='<div class="empty"><h1>Reminder texts</h1><p>Open this page from the reminder email to see who to text.</p></div>'}
+else{const key='sent:'+location.hash.slice(1,60),sent=new Set(JSON.parse(localStorage.getItem(key)||'[]'));
+ const draw=()=>{m.innerHTML=`<h1>Angelina's Sweet 16</h1><p class="sub">${esc(d.t)}</p><p class="how">Tap each button. Your Messages app opens with the text ready. Just press <b>Send</b>, then come back here.</p><p class="prog">${sent.size} of ${d.l.length} sent</p>`+
+  d.l.map((g,i)=>`<div class="card${sent.has(i)?' done':''}"><div class="nm">${esc(g.n)}</div><div class="ph">${esc(String(g.p).replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3'))}</div><div class="msg">${esc(g.m)}</div><a class="btn" data-i="${i}" href="sms:+1${esc(g.p)}?&body=${encodeURIComponent(g.m)}">${sent.has(i)?'Sent ✓ (tap to send again)':'Text '+esc(g.n.split(' ')[0])}</a></div>`).join('')};
+ draw();m.addEventListener('click',e=>{const a=e.target.closest('a.btn');if(!a)return;sent.add(+a.dataset.i);localStorage.setItem(key,JSON.stringify([...sent]));setTimeout(draw,400)})}
+</script>
+</body>
+</html>
