@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Angelina's Chapter 16</title>
+<meta name="claude:search" content="A royal pink and gold Sweet 16 digital invitation. A short cinematic invite video plays first, then the printed invitation appears with the date, time, venue and dress code, followed by an RSVP form for adults and kids with a text-message option. Princess theme with roses, tiaras and gold script.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fde8f1,#2a0f22);--card:light-dark(#fffaf7,#3a1630);--ink:light-dark(#4a0f2e,#fde8f1);--deep:light-dark(#a30d50,#ff9cc6);--gold:#c69848;--goldl:#f3dca6;--line:light-dark(#f2c3d6,#6b2c55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+h1,h2{font-family:"Great Vibes",cursive;font-weight:400;color:var(--deep);line-height:1.05;margin:0}
+h1{font-size:clamp(44px,9vw,72px)}h2{font-size:clamp(40px,7vw,56px)}
+.cz{font-family:Cinzel,serif;letter-spacing:.04em}
+#stage{position:relative;min-height:100svh;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#5a1640,#1a0612 75%);overflow:hidden}
+#vid{width:min(100vw,calc(100svh*9/16));height:min(100svh,calc(100vw*16/9));object-fit:contain;background:#1a0612;display:block}
+#open{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:18px;background:rgba(26,6,18,.35);border:0;color:#fff;cursor:pointer;font:inherit;padding:24px;text-align:center}
+#open .t{font-family:"Great Vibes",cursive;font-size:clamp(46px,11vw,80px);color:#fff4dc;text-shadow:0 2px 18px #c69848,0 0 2px #7a4d10;line-height:1}
+#open .b{font-family:Cinzel,serif;font-weight:700;font-size:17px;padding:14px 28px;border-radius:999px;background:linear-gradient(135deg,#f9e7b5,#c69848 55%,#f3dca6);color:#4a0f2e;box-shadow:0 6px 24px rgba(198,152,72,.55)}
+#open .s{color:#f7d6e5;font-size:16px}
+#skip{position:absolute;right:14px;bottom:max(14px,env(safe-area-inset-bottom));min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid #f3dca6;background:rgba(26,6,18,.55);color:#fff4dc;font:600 15px Cinzel,serif;cursor:pointer;display:none}
+#stage.playing #skip{display:block}
+main{max-width:760px;margin:0 auto;padding:28px 16px 64px}
+.inv{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 14px 40px rgba(163,13,80,.25);border:3px solid var(--goldl)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px clamp(16px,4vw,30px);margin-top:22px;box-shadow:0 8px 26px rgba(163,13,80,.08)}
+.hi{font-size:22px;text-align:center;margin:0 0 6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:16px 0 4px}
+.facts div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:center}
+.facts b{display:block;font-family:Cinzel,serif;color:var(--deep);font-size:15px;margin-bottom:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+a.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:999px;font:700 15px Cinzel,serif;text-decoration:none;cursor:pointer;border:2px solid var(--gold);background:transparent;color:var(--deep)}
+.btn.pri{background:linear-gradient(135deg,#f9e7b5,#c69848 55%,#f3dca6);color:#4a0f2e;border-color:#c69848;font-size:17px;padding:12px 28px}
+label{display:block;font-weight:600;margin-top:14px}
+input,select,textarea{width:100%;font:16px/1.4 "Cormorant Garamond",Georgia,serif;font-weight:600;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:5px}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,#open:focus-visible .b{outline:3px solid var(--gold);outline-offset:2px}
+.opts{display:grid;gap:8px;margin-top:6px}
+.opts label{margin:0;display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;font-size:18px}
+.opts input{width:22px;height:22px;margin:0;accent-color:#a30d50}
+.opts label:has(input:checked){border-color:var(--deep);background:light-dark(#fde8f1,#4a1a3c)}
+.two{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end}
+.tot{font-family:Cinzel,serif;font-weight:700;color:var(--deep);border:2px dashed var(--gold);border-radius:12px;padding:11px 12px;text-align:center;margin-top:5px}
+#msg{min-height:1.4em;font-weight:700;color:var(--deep);text-align:center;margin:12px 0 0}
+.done{text-align:center;padding:10px 0}
+.small{font-size:15px;opacity:.85;text-align:center}
+.verse{font-style:italic;text-align:center;font-size:19px;margin:10px 0 0}
+@media(max-width:520px){.two{grid-template-columns:1fr 1fr}.two .tw{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section id="stage" aria-label="Invitation video">
+ <video id="vid" playsinline preload="metadata" poster="poster.jpg"><source src="invite.mp4" type="video/mp4"></video>
+ <button id="open" type="button"><span class="t">You're Invited</span><span class="b">Tap to open your invitation</span><span class="s">Turn your sound on ♡</span></button>
+ <button id="skip" type="button">Skip to invitation ›</button>
+</section>
+
+<main id="invite">
+ <p class="hi" id="hello">A royal invitation, just for you</p>
+ <h1 style="text-align:center">Angelina's Chapter 16</h1>
+ <img class="inv" src="invite.jpg" alt="Angelina's Chapter 16 invitation: Saturday, January 16, 2027, arrive 4:45 PM, celebration 5:00 to 9:00 PM at Venue by Supreme, 39 Main Street, South River, NJ 08882. Girls in all white, Angelina in pink, adults any color except pink. RSVP by December 26, 2026 to Sherry at 973-710-7522." width="1060" height="1484">
+
+ <div class="card">
+  <p class="verse">“Strength and honor are her clothing; she shall rejoice in time to come.” — Proverbs 31:25</p>
+  <div class="facts">
+   <div><b>When</b>Saturday, January 16, 2027<br>Arrive 4:45 PM · 5:00–9:00 PM</div>
+   <div><b>Where</b>Venue by Supreme<br>39 Main Street, South River, NJ 08882</div>
+   <div><b>Dress code</b>Girls: all white<br>Angelina: pink<br>Adults: any color but pink</div>
+  </div>
+  <div class="row">
+   <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Venue+by+Supreme+39+Main+Street+South+River+NJ+08882">Directions</a>
+   <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Angelina%27s%20Chapter%2016&dates=20270116T164500/20270116T210000&ctz=America/New_York&location=Venue%20by%20Supreme%2C%2039%20Main%20Street%2C%20South%20River%2C%20NJ%2008882&details=Arrive%204%3A45%20PM.%20Celebration%205%E2%80%939%20PM.%20Girls%20in%20white%2C%20adults%20any%20color%20but%20pink.">Add to calendar</a>
+   <button class="btn" type="button" id="replay">Watch the video again</button>
+  </div>
+ </div>
+
+ <div class="card" id="rsvp">
+  <h2 style="text-align:center">Kindly RSVP</h2>
+  <p class="small">Please respond by Saturday, December 26, 2026</p>
+  <form id="f" novalidate>
+   <label for="nm">Your name</label>
+   <input id="nm" autocomplete="name" placeholder="First and last name">
+   <fieldset style="border:0;padding:0;margin:14px 0 0"><legend style="font-weight:600">Will you be joining us?</legend>
+    <div class="opts">
+     <label><input type="radio" name="st" value="Yes! I can't wait to celebrate!">Yes! I can't wait to celebrate!</label>
+     <label><input type="radio" name="st" value="Unfortunately, I cannot attend.">Unfortunately, I cannot attend.</label>
+     <label><input type="radio" name="st" value="I'm not sure yet.">I'm not sure yet.</label>
+    </div></fieldset>
+   <div class="two" id="cnt">
+    <div><label for="ad">Adults</label><select id="ad"></select></div>
+    <div><label for="kd">Kids</label><select id="kd"></select></div>
+    <div class="tw"><label>Total guests</label><div class="tot" id="tot">0</div></div>
+   </div>
+   <label for="ph">Mobile number</label>
+   <input id="ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="So we can send reminders">
+   <label for="dt">Food allergies or dietary needs</label>
+   <input id="dt" placeholder="Optional">
+   <label for="ms">A special message for Angelina</label>
+   <textarea id="ms" placeholder="Optional"></textarea>
+   <div class="row"><a class="btn pri" id="send" href="#rsvp">Send my RSVP ♡</a></div>
+   <p id="msg" role="status"></p>
+  </form>
+  <div class="done" id="done" hidden>
+   <h2>Thank you!</h2>
+   <p id="doneT">Your RSVP is on its way. A Google page opened to confirm it was received.</p>
+   <button class="btn" type="button" id="again">Change my answer</button>
+  </div>
+  <p class="small" style="margin-top:18px">Rather text? Message Angelina's mom, Sherry, at <b>973-710-7522</b>.</p>
+  <div class="row"><a class="btn" id="sms" href="sms:+19737107522">Text Sherry my RSVP</a></div>
+ </div>
+</main>
+
+<script>
+{
+/* RSVP goes to a Google Form (anyone can answer, no sign-in). Fill in id and entry numbers. */
+const FORM={id:'1FAIpQLSdjt6PjOz3rSdmJCq9tLclRUQgx7M9ThvuPknPymHeOkKbEUw',e:{name:'922009346',status:'1174543056',adults:'75867885',kids:'392673418',phone:'2119132706',diet:'1647621345',msg:'1197026384',code:'1500459711'}};
+const $=s=>document.querySelector(s);
+const stage=$('#stage'),v=$('#vid');
+const code=(location.hash.slice(1)||'').replace(/[^a-z0-9-]/gi,'').slice(0,40);
+const guest=code&&code!=='rsvp'&&code!=='invite'?code.split('-').filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' '):'';
+if(guest){$('#hello').textContent='Dear '+guest+', a royal invitation, just for you';$('#nm').value=guest}
+const toInvite=()=>{try{v.pause()}catch(e){}stage.classList.remove('playing');$('#open').hidden=false;$('#invite').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+let noVideo=false;
+v.addEventListener('error',()=>{noVideo=true},true);
+v.querySelector('source').addEventListener('error',()=>{noVideo=true});
+$('#open').addEventListener('click',async()=>{if(noVideo){toInvite();return}
+ try{$('#open').hidden=true;stage.classList.add('playing');await v.play()}catch(e){$('#open').hidden=false;stage.classList.remove('playing');toInvite()}});
+v.addEventListener('ended',toInvite);
+$('#skip').addEventListener('click',toInvite);
+$('#replay').addEventListener('click',()=>{stage.scrollIntoView();try{v.currentTime=0}catch(e){}$('#open').click()});
+const opt=n=>Array.from({length:n+1},(_,i)=>`<option>${i}</option>`).join('');
+$('#ad').innerHTML=opt(10);$('#kd').innerHTML=opt(10);
+const val=()=>{const st=document.querySelector('input[name=st]:checked');return{name:$('#nm').value.trim(),status:st?st.value:'',adults:+$('#ad').value,kids:+$('#kd').value,phone:$('#ph').value.trim(),diet:$('#dt').value.trim(),msg:$('#ms').value.trim(),code}};
+const upd=()=>{const d=val();$('#tot').textContent=d.adults+d.kids;$('#cnt').style.opacity=/cannot/.test(d.status)?.45:1;
+ const body=`Hi Sherry! RSVP for Angelina's Chapter 16: ${d.name||'(name)'} - ${d.status||'(answer)'}${/Yes/.test(d.status)?` - ${d.adults} adult(s), ${d.kids} kid(s)`:''}${d.diet?` - Food: ${d.diet}`:''}${d.msg?` - Message for Angelina: ${d.msg}`:''}`;
+ $('#sms').href='sms:+19737107522?&body='+encodeURIComponent(body);
+ if(FORM.id){const p=new URLSearchParams();const e=FORM.e;const add=(k,x)=>{if(e[k])p.set('entry.'+e[k],String(x))};
+  add('name',d.name);add('status',d.status);add('adults',/cannot/.test(d.status)?0:d.adults);add('kids',/cannot/.test(d.status)?0:d.kids);add('phone',d.phone);add('diet',d.diet);add('msg',d.msg);add('code',d.code||'public');p.set('submit','Submit');
+  $('#send').href=`https://docs.google.com/forms/d/e/${FORM.id}/formResponse?`+p.toString();$('#send').target='_blank';$('#send').rel='noopener'}
+ return d};
+$('#f').addEventListener('input',upd);$('#f').addEventListener('change',upd);$('#f').addEventListener('submit',e=>e.preventDefault());
+$('#send').addEventListener('click',e=>{const d=upd();const m=$('#msg');
+ if(!d.name){e.preventDefault();m.textContent='Please add your name.';$('#nm').focus();return}
+ if(!d.status){e.preventDefault();m.textContent='Please choose Yes, No or Not sure.';return}
+ if(/Yes/.test(d.status)&&d.adults+d.kids<1){e.preventDefault();m.textContent='Please choose how many adults and kids are coming.';$('#ad').focus();return}
+ if(!FORM.id){e.preventDefault();m.textContent='Online RSVP opens soon. For now, tap "Text Sherry my RSVP" below.';return}
+ m.textContent='';setTimeout(()=>{$('#f').hidden=true;$('#done').hidden=false;$('#doneT').textContent=`Thank you, ${d.name.split(' ')[0]}! A Google page opened to confirm we received your RSVP. If it didn't open, tap "Text Sherry my RSVP" below.`},300)});
+$('#again').addEventListener('click',()=>{$('#done').hidden=true;$('#f').hidden=false});
+upd();
+}
+</script>
+</body>
+</html>
