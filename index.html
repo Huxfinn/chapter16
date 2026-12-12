@@ -91,8 +91,8 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible,#open:focus-visible .
      <label><input type="radio" name="st" value="I'm not sure yet.">I'm not sure yet.</label>
     </div></fieldset>
    <div class="two" id="cnt">
-    <div><label for="ad">Adults</label><select id="ad"></select></div>
-    <div><label for="kd">Girls (15+ years old)</label><select id="kd"></select></div>
+    <div><label for="ad">Adults (18+)</label><select id="ad"></select></div>
+    <div><label for="kd">Girls (15-18 years old)</label><select id="kd"></select></div>
     <div class="tw"><label>Total guests</label><div class="tot" id="tot">0</div></div>
    </div>
    <label for="ph">Mobile number</label>
@@ -136,7 +136,7 @@ const opt=n=>Array.from({length:n+1},(_,i)=>`<option>${i}</option>`).join('');
 $('#ad').innerHTML=opt(10);$('#kd').innerHTML=opt(10);
 const val=()=>{const st=document.querySelector('input[name=st]:checked');return{name:$('#nm').value.trim(),status:st?st.value:'',adults:+$('#ad').value,kids:+$('#kd').value,phone:$('#ph').value.trim(),diet:$('#dt').value.trim(),msg:$('#ms').value.trim(),code}};
 const upd=()=>{const d=val();$('#tot').textContent=d.adults+d.kids;$('#cnt').style.opacity=/cannot/.test(d.status)?.45:1;
- const body=`Hi Sherry! RSVP for Angelina's Chapter 16: ${d.name||'(name)'} - ${d.status||'(answer)'}${/Yes/.test(d.status)?` - ${d.adults} adult(s), ${d.kids} girl(s) 15+`:''}${d.diet?` - Food: ${d.diet}`:''}${d.msg?` - Message for Angelina: ${d.msg}`:''}`;
+ const body=`Hi Sherry! RSVP for Angelina's Chapter 16: ${d.name||'(name)'} - ${d.status||'(answer)'}${/Yes/.test(d.status)?` - ${d.adults} adult(s) 18+, ${d.kids} girl(s) 15-18`:''}${d.diet?` - Food: ${d.diet}`:''}${d.msg?` - Message for Angelina: ${d.msg}`:''}`;
  $('#sms').href='sms:+19737107522?&body='+encodeURIComponent(body);
  if(FORM.id){const p=new URLSearchParams();const e=FORM.e;const add=(k,x)=>{if(e[k])p.set('entry.'+e[k],String(x))};
   add('name',d.name);add('status',d.status);add('adults',/cannot/.test(d.status)?0:d.adults);add('kids',/cannot/.test(d.status)?0:d.kids);add('phone',d.phone);add('diet',d.diet);add('msg',d.msg);add('code',d.code||'public');p.set('submit','Submit');
