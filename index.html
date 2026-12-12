@@ -113,8 +113,7 @@ dialog#pk{border:0;padding:12px;border-radius:18px;background:#120509;max-width:
    <p id="doneT">Your RSVP is on its way. A Google page opened to confirm it was received.</p>
    <button class="btn" type="button" id="again">Change my answer</button>
   </div>
-  <p class="small" style="margin-top:18px">Rather text? Message Angelina's mom, Sherry, at <b>973-710-7522</b>.</p>
-  <div class="row"><a class="btn" id="sms" href="sms:+19737107522">Text Sherry my RSVP</a></div>
+  <p class="small" style="margin-top:18px">Questions? Text Angelina's mom, Sherry, at <a href="sms:+19737107522" style="color:inherit"><b>973-710-7522</b></a>.</p>
  </div>
 </main>
 <dialog id="pk" aria-label="Directions and parking">
@@ -145,7 +144,7 @@ $('#ad').innerHTML=opt(10);$('#kd').innerHTML=opt(10);
 const val=()=>{const st=document.querySelector('input[name=st]:checked');return{name:$('#nm').value.trim(),status:st?st.value:'',adults:+$('#ad').value,kids:+$('#kd').value,phone:$('#ph').value.trim(),diet:$('#dt').value.trim(),msg:$('#ms').value.trim(),code}};
 const upd=()=>{const d=val();$('#tot').textContent=d.adults+d.kids;$('#cnt').style.opacity=/cannot/.test(d.status)?.45:1;
  const body=`Hi Sherry! RSVP for Angelina's Chapter 16: ${d.name||'(name)'} - ${d.status||'(answer)'}${/Yes/.test(d.status)?` - ${d.adults} adult lady/ladies 18+, ${d.kids} young lady/ladies 15-17`:''}${d.diet?` - Food: ${d.diet}`:''}${d.msg?` - Message for Angelina: ${d.msg}`:''}`;
- $('#sms').href='sms:+19737107522?&body='+encodeURIComponent(body);
+ if($('#sms'))$('#sms').href='sms:+19737107522?&body='+encodeURIComponent(body);
  if(FORM.id){const p=new URLSearchParams();const e=FORM.e;const add=(k,x)=>{if(e[k])p.set('entry.'+e[k],String(x))};
   add('name',d.name);add('status',d.status);add('adults',/cannot/.test(d.status)?0:d.adults);add('kids',/cannot/.test(d.status)?0:d.kids);add('phone',d.phone);add('diet',d.diet);add('msg',d.msg);add('code',d.code||'public');p.set('submit','Submit');
   $('#send').href=`https://docs.google.com/forms/d/e/${FORM.id}/formResponse?`+p.toString();$('#send').target='_blank';$('#send').rel='noopener'}
