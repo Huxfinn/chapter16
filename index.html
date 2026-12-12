@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Angelina's Chapter 16</title>
-<meta name="claude:search" content="A royal pink and gold Sweet 16 digital invitation. A short cinematic invite video plays first, then the printed invitation appears with the date, time, venue and dress code, followed by an RSVP form for adults and girls 15 and older with a text-message option. Princess theme with roses, tiaras and gold script.">
+<meta name="claude:search" content="A royal pink and gold Sweet 16 digital invitation. A short cinematic invite video plays first, then the printed invitation appears with the date, time, venue and dress code, followed by an RSVP form for ladies ages 15 and older with a text-message option. Princess theme with roses, tiaras and gold script.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
@@ -47,6 +47,7 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible,#open:focus-visible .
 #msg{min-height:1.4em;font-weight:700;color:var(--deep);text-align:center;margin:12px 0 0}
 .done{text-align:center;padding:10px 0}
 .small{font-size:15px;opacity:.85;text-align:center}
+.note{margin:14px 0 0;padding:12px 16px;border-left:4px solid var(--gold);background:light-dark(#fff3f8,#4a1a3c);border-radius:10px;font-size:17px;line-height:1.45}
 .verse{font-style:italic;text-align:center;font-size:19px;margin:10px 0 0}
 @media(max-width:520px){.two{grid-template-columns:1fr 1fr}.two .tw{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -90,9 +91,10 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible,#open:focus-visible .
      <label><input type="radio" name="st" value="Unfortunately, I cannot attend.">Unfortunately, I cannot attend.</label>
      <label><input type="radio" name="st" value="I'm not sure yet.">I'm not sure yet.</label>
     </div></fieldset>
+   <p class="note">To create a special and memorable Sweet 16 experience, this evening has been thoughtfully designed as a <b>ladies-only celebration for guests ages 15 and older</b>. We appreciate your understanding and cannot wait to celebrate with you!</p>
    <div class="two" id="cnt">
-    <div><label for="ad">Adults (18+)</label><select id="ad"></select></div>
-    <div><label for="kd">Girls (15-18 years old)</label><select id="kd"></select></div>
+    <div><label for="ad">Adult Ladies (18+)</label><select id="ad"></select></div>
+    <div><label for="kd">Young Ladies (15-17)</label><select id="kd"></select></div>
     <div class="tw"><label>Total guests</label><div class="tot" id="tot">0</div></div>
    </div>
    <label for="ph">Mobile number</label>
@@ -136,7 +138,7 @@ const opt=n=>Array.from({length:n+1},(_,i)=>`<option>${i}</option>`).join('');
 $('#ad').innerHTML=opt(10);$('#kd').innerHTML=opt(10);
 const val=()=>{const st=document.querySelector('input[name=st]:checked');return{name:$('#nm').value.trim(),status:st?st.value:'',adults:+$('#ad').value,kids:+$('#kd').value,phone:$('#ph').value.trim(),diet:$('#dt').value.trim(),msg:$('#ms').value.trim(),code}};
 const upd=()=>{const d=val();$('#tot').textContent=d.adults+d.kids;$('#cnt').style.opacity=/cannot/.test(d.status)?.45:1;
- const body=`Hi Sherry! RSVP for Angelina's Chapter 16: ${d.name||'(name)'} - ${d.status||'(answer)'}${/Yes/.test(d.status)?` - ${d.adults} adult(s) 18+, ${d.kids} girl(s) 15-18`:''}${d.diet?` - Food: ${d.diet}`:''}${d.msg?` - Message for Angelina: ${d.msg}`:''}`;
+ const body=`Hi Sherry! RSVP for Angelina's Chapter 16: ${d.name||'(name)'} - ${d.status||'(answer)'}${/Yes/.test(d.status)?` - ${d.adults} adult lady/ladies 18+, ${d.kids} young lady/ladies 15-17`:''}${d.diet?` - Food: ${d.diet}`:''}${d.msg?` - Message for Angelina: ${d.msg}`:''}`;
  $('#sms').href='sms:+19737107522?&body='+encodeURIComponent(body);
  if(FORM.id){const p=new URLSearchParams();const e=FORM.e;const add=(k,x)=>{if(e[k])p.set('entry.'+e[k],String(x))};
   add('name',d.name);add('status',d.status);add('adults',/cannot/.test(d.status)?0:d.adults);add('kids',/cannot/.test(d.status)?0:d.kids);add('phone',d.phone);add('diet',d.diet);add('msg',d.msg);add('code',d.code||'public');p.set('submit','Submit');
