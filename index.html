@@ -64,7 +64,7 @@ dialog#pk{border:0;padding:12px;border-radius:18px;background:#120509;max-width:
 <main id="invite">
  <p class="hi" id="hello">A royal invitation, just for you</p>
  <h1 style="text-align:center">Angelina's Chapter 16</h1>
- <img class="inv" src="invite.jpg" alt="Angelina's Chapter 16 invitation: Saturday, January 16, 2027, arrive 4:45 PM, celebration 5:00 to 9:00 PM at Venue by Supreme, 39 Main Street, South River, NJ 08882. Girls in all white, Angelina in pink, adults any color except pink. RSVP by December 26, 2026 to Sherry at 973-710-7522." width="1060" height="1484">
+ <img class="inv" src="invite.jpg" alt="Angelina's Chapter 16 invitation: Saturday, January 16, 2027, arrive 4:45 PM, celebration 5:00 to 9:00 PM at Venue by Supreme, 39 Main Street, South River, NJ 08882. Girls in all white, Angelina in pink, adults any color except pink. RSVP by January 2, 2027 to Sherry at 973-710-7522." width="1060" height="1484">
 
  <div class="card">
   <p class="verse">“Strength and honor are her clothing; she shall rejoice in time to come.” — Proverbs 31:25</p>
@@ -83,7 +83,7 @@ dialog#pk{border:0;padding:12px;border-radius:18px;background:#120509;max-width:
 
  <div class="card" id="rsvp">
   <h2 style="text-align:center">Kindly RSVP</h2>
-  <p class="small">Please respond by Saturday, December 26, 2026</p>
+  <p class="small">Please respond by Saturday, January 2, 2027</p>
   <form id="f" novalidate>
    <label for="nm">Your name</label>
    <input id="nm" autocomplete="name" placeholder="First and last name">
@@ -91,7 +91,6 @@ dialog#pk{border:0;padding:12px;border-radius:18px;background:#120509;max-width:
     <div class="opts">
      <label><input type="radio" name="st" value="Yes! I can't wait to celebrate!">Yes! I can't wait to celebrate!</label>
      <label><input type="radio" name="st" value="Unfortunately, I cannot attend.">Unfortunately, I cannot attend.</label>
-     <label><input type="radio" name="st" value="I'm not sure yet.">I'm not sure yet.</label>
     </div></fieldset>
    <p class="note">To create a special and memorable Sweet 16 experience, this evening has been thoughtfully designed as a <b>ladies-only celebration for guests ages 15 and older</b>. We appreciate your understanding and cannot wait to celebrate with you!</p>
    <div class="two" id="cnt">
@@ -152,7 +151,7 @@ const upd=()=>{const d=val();$('#tot').textContent=d.adults+d.kids;$('#cnt').sty
 $('#f').addEventListener('input',upd);$('#f').addEventListener('change',upd);$('#f').addEventListener('submit',e=>e.preventDefault());
 $('#send').addEventListener('click',e=>{const d=upd();const m=$('#msg');
  if(!d.name){e.preventDefault();m.textContent='Please add your name.';$('#nm').focus();return}
- if(!d.status){e.preventDefault();m.textContent='Please choose Yes, No or Not sure.';return}
+ if(!d.status){e.preventDefault();m.textContent='Please choose Yes or No.';return}
  if(/Yes/.test(d.status)&&d.adults+d.kids<1){e.preventDefault();m.textContent='Please choose how many adults and kids are coming.';$('#ad').focus();return}
  if(!FORM.id){e.preventDefault();m.textContent='Online RSVP opens soon. For now, tap "Text Sherry my RSVP" below.';return}
  m.textContent='';setTimeout(()=>{$('#f').hidden=true;$('#done').hidden=false;$('#doneT').textContent=`Thank you, ${d.name.split(' ')[0]}! A Google page opened to confirm we received your RSVP. If it didn't open, tap "Text Sherry my RSVP" below.`},300)});
