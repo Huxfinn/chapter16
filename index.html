@@ -48,6 +48,7 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible,#open:focus-visible .
 .done{text-align:center;padding:10px 0}
 .small{font-size:15px;opacity:.85;text-align:center}
 .note{margin:14px 0 0;padding:12px 16px;border-left:4px solid var(--gold);background:light-dark(#fff3f8,#4a1a3c);border-radius:10px;font-size:17px;line-height:1.45}
+dialog#pk{border:0;padding:12px;border-radius:18px;background:#120509;max-width:min(560px,94vw);max-height:94vh;overflow:auto}dialog#pk::backdrop{background:rgba(20,3,12,.75)}dialog#pk img{display:block;width:100%;height:auto;border-radius:12px}
 .verse{font-style:italic;text-align:center;font-size:19px;margin:10px 0 0}
 @media(max-width:520px){.two{grid-template-columns:1fr 1fr}.two .tw{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -74,6 +75,7 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible,#open:focus-visible .
   </div>
   <div class="row">
    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Venue+by+Supreme+39+Main+Street+South+River+NJ+08882">Directions</a>
+   <button class="btn" type="button" id="park">Parking</button>
    <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Angelina%27s%20Chapter%2016&dates=20270116T164500/20270116T210000&ctz=America/New_York&location=Venue%20by%20Supreme%2C%2039%20Main%20Street%2C%20South%20River%2C%20NJ%2008882&details=Arrive%204%3A45%20PM.%20Celebration%205%E2%80%939%20PM.%20Girls%20in%20white%2C%20adults%20any%20color%20but%20pink.">Add to calendar</a>
    <button class="btn" type="button" id="replay">Watch the video again</button>
   </div>
@@ -115,6 +117,10 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible,#open:focus-visible .
   <div class="row"><a class="btn" id="sms" href="sms:+19737107522">Text Sherry my RSVP</a></div>
  </div>
 </main>
+<dialog id="pk" aria-label="Directions and parking">
+ <img src="parking.jpg" alt="Directions and parking for Venue by Supreme, 39 Main St, South River, NJ 08882. Park in the municipal lot off Obert St (pass the venue on the right, first left onto Obert St, lot entrance on the left behind the first building), or on Main St or Stephen St. A walkway leads from the lot to Main St. Only meter parking is available; permit spots are prohibited. Meter parking is free after 6 PM." width="1094" height="1438">
+ <div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Venue+by+Supreme+39+Main+Street+South+River+NJ+08882">Open in Maps</a><button class="btn pri" type="button" id="pkX">Close</button></div>
+</dialog>
 
 <script>
 {
@@ -151,6 +157,7 @@ $('#send').addEventListener('click',e=>{const d=upd();const m=$('#msg');
  if(/Yes/.test(d.status)&&d.adults+d.kids<1){e.preventDefault();m.textContent='Please choose how many adults and kids are coming.';$('#ad').focus();return}
  if(!FORM.id){e.preventDefault();m.textContent='Online RSVP opens soon. For now, tap "Text Sherry my RSVP" below.';return}
  m.textContent='';setTimeout(()=>{$('#f').hidden=true;$('#done').hidden=false;$('#doneT').textContent=`Thank you, ${d.name.split(' ')[0]}! A Google page opened to confirm we received your RSVP. If it didn't open, tap "Text Sherry my RSVP" below.`},300)});
+$('#park').addEventListener('click',()=>{const d=$('#pk');try{d.showModal()}catch(e){d.setAttribute('open','')}});$('#pkX').addEventListener('click',()=>$('#pk').close());$('#pk').addEventListener('click',e=>{if(e.target.id==='pk')$('#pk').close()});
 $('#again').addEventListener('click',()=>{$('#done').hidden=true;$('#f').hidden=false});
 upd();
 }
