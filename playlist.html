@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Angelina's Party Playlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff5f9,#1f0f1a);--card:light-dark(#fff,#2d1826);--ink:light-dark(#3b1a2b,#fbe9f1);--mute:light-dark(#7a5265,#cfa9ba);--line:light-dark(#f5cfdf,#553046);--rose:light-dark(#c92a60,#ff7aa8);--on:light-dark(#fff,#2a0f1c);--deep:light-dark(#9c1f55,#ffb3cd);--gold:light-dark(#8a6217,#f1c66b);--blush:light-dark(#ffe6ef,#43203a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+button,input,select,a.btn{font:inherit}
+button,a.btn{cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:800;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover,a.btn:hover{border-color:var(--rose)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pri{background:var(--rose);border-color:var(--rose);color:var(--on)}
+.ico{padding:0;width:44px;flex:none}
+input,select{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 12px;min-height:44px}
+header{background:#a5205a;color:#fff;padding:16px max(4vw,16px);display:flex;gap:8px 20px;align-items:center;flex-wrap:wrap}
+header h1{font:400 40px/1.1 "Great Vibes",cursive;margin:0;flex:1 1 260px}
+main{max-width:1180px;margin:auto;padding:0 16px 80px}
+.player{position:sticky;top:0;z-index:5;background:var(--card);border:2px solid var(--line);border-top:0;border-radius:0 0 20px 20px;padding:12px;display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:center;box-shadow:0 12px 26px -18px #000}
+.screen{aspect-ratio:16/9;background:#1b0b14;border-radius:12px;overflow:hidden;position:relative;color:#f7cddd;display:grid;place-items:center;text-align:center;font-size:14px}
+.screen iframe,.screen #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.now b{display:block;font:600 21px/1.2 Fredoka,sans-serif;color:var(--deep);overflow-wrap:anywhere}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.now .row{margin-top:8px}
+.msg{font-size:14px;color:var(--mute);min-height:21px}
+h2{font:600 24px/1.2 Fredoka,sans-serif;color:var(--deep);margin:30px 0 10px}
+.mute{color:var(--mute);font-size:14px;margin:6px 0}
+.find input[type=search]{flex:1 1 240px}
+.ck{display:inline-flex;gap:8px;align-items:center;font-weight:600;min-height:44px}.ck input{min-height:0;width:20px;height:20px;accent-color:var(--rose)}
+.res{list-style:none;margin:10px 0;padding:0;max-height:390px;overflow:auto;border:2px solid var(--line);border-radius:16px;background:var(--card)}
+.res:empty{display:none}
+.res li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.res li>div{flex:1}.res li.hd{font-weight:800;background:var(--blush);color:var(--deep);position:sticky;top:0}
+.res small{color:var(--mute);display:block}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:2px solid var(--line);border-radius:16px}
+th{text-align:left;font-size:14px;color:var(--deep);background:var(--blush);padding:10px}
+th:first-child{border-radius:14px 0 0 0}th:last-child{border-radius:0 14px 0 0}
+td{padding:5px 10px;border-top:1px solid var(--line)}
+td.o{width:116px;white-space:nowrap}td.l{width:164px;white-space:nowrap}
+.grip{cursor:grab;touch-action:none;border:0;background:none;color:var(--mute);font-size:20px;width:40px}
+.num{width:52px;padding:4px;text-align:center;min-height:38px;border-color:transparent;background:none;font-weight:800}
+.num:hover,.num:focus{border-color:var(--line)}
+.s{font-weight:800}.star{color:var(--gold)}
+tr.on td{background:var(--blush)}tr.drag td{opacity:.35}
+tr.up td{box-shadow:inset 0 4px 0 var(--rose)}tr.dn td{box-shadow:inset 0 -4px 0 var(--rose)}
+details{margin-top:24px}summary{cursor:pointer;font-weight:800;color:var(--deep);min-height:44px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--deep);color:var(--on);padding:10px 18px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:92vw}
+#toast.s{opacity:1}
+.ban{background:var(--blush);border:2px solid var(--rose);border-radius:16px;padding:12px;margin-top:14px}
+[hidden]{display:none!important}
+@media(max-width:700px){
+.player{grid-template-columns:132px 1fr;gap:10px;padding:8px}.now b{font-size:16px}.now .hm{display:none}.msg{font-size:13px}
+header h1{font-size:32px}
+thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:92px 1fr 96px;border-top:1px solid var(--line);padding:4px 0}
+td{border:0;padding:1px 4px}td.o{grid-row:1/4;width:auto;align-self:center}td.l{grid-row:1/4;grid-column:3;width:auto;align-self:center}td.t{grid-column:2;grid-row:3;font-size:13px;color:var(--mute)}td.s{grid-column:2;grid-row:1}td.a{grid-column:2;grid-row:2;font-size:14px}
+.grip{width:32px}.num{width:44px}.l .pri span{display:none}.l .pri{width:44px;padding:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Angelina's Party Playlist</h1><a class="btn" id="back" href="https://claude.ai/artifact/4WzmkBDJuhKMbAZWsE2VHa">← Back to the planner</a></header>
+<main>
+<section class="player" aria-label="Player">
+<div class="screen" id="screen"><span id="idle">Press ▶ on any song</span><div id="ytbox"></div></div>
+<div class="now"><b id="nt">Nothing playing yet</b><span id="na" class="mute"></span>
+<div class="row"><button class="ico" id="prev" aria-label="Previous song">⏮</button><button class="ico pri" id="pp" aria-label="Play or pause">▶</button><button class="ico" id="next" aria-label="Next song">⏭</button><label class="ck hm"><input type="checkbox" id="auto" checked> Keep playing</label><button id="fix" hidden>Change video</button></div>
+<div class="msg" id="pm" role="status"></div></div>
+</section>
+<audio id="aud"></audio>
+<div class="ban" id="ban" hidden><b>Someone shared their playlist with you.</b><div class="row" style="margin-top:8px"><button class="pri" id="useS">Use the shared list</button><button id="keepM">Keep mine</button></div></div>
+
+<section class="find"><h2>Find more songs</h2>
+<form class="row" id="sf"><input type="search" id="q" placeholder="Search for a song, artist or style" aria-label="Search for songs"><select id="by" aria-label="Search by"><option value="all">Everything</option><option value="song">Song</option><option value="artist">Artist</option><option value="type">Genre or style</option></select><button class="pri">Search</button></form>
+<label class="ck"><input type="checkbox" id="only" checked> Only Christian and instrumental music</label>
+<p class="mute" id="sm" role="status"></p><ul class="res" id="res"></ul></section>
+
+<section><h2>Party playlist <span id="cnt" class="mute"></span></h2>
+<div class="row"><input type="search" id="lf" placeholder="Filter this list" aria-label="Filter the playlist" style="flex:1 1 180px"><select id="tf" aria-label="Show type"></select><button id="share">Copy link to my list</button><button id="undo" disabled>Undo</button></div>
+<p class="mute">🪑 = used in Musical Chairs. ★ = priority party song. Drag ⠿ to reorder, or type a new number. Changes are saved on this device; use Copy link to send your list to someone else.</p>
+<table><thead><tr><th>Order</th><th>Type</th><th>Song</th><th>Artist</th><th>Link</th></tr></thead><tbody id="tb"></tbody></table>
+<details id="hd"><summary id="hs"></summary><ul class="res" id="hl"></ul></details></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+{
+const BASE=[{"s":"Church Clap","a":"KB featuring Lecrae","t":"Christian hip-hop","v":"mzGElpTUcWs","c":1},
+{"s":"Happy Dance","a":"MercyMe","t":"Christian dance","v":"I32vblmQ714","c":1},
+{"s":"Feel It","a":"TobyMac","t":"Christian pop","v":"O8xGaE4S2gk","c":1},
+{"s":"Good Day","a":"Forrest Frank","t":"Christian pop","v":"Uc_HxKMKB_E","c":1},
+{"s":"Joy","a":"for KING & COUNTRY","t":"Christian pop","v":"lA7n7TwPDmw","c":1},
+{"s":"Made to Love","a":"TobyMac","t":"Christian pop","v":"cFJ5qCmvPkY","c":1},
+{"s":"Wake","a":"Hillsong Young & Free","t":"Christian dance","v":"e33zCUm1ZnY","c":1},
+{"s":"Alive","a":"Hillsong Young & Free","t":"Christian electronic pop","v":"qEvEVALLjNQ","c":1},
+{"s":"The Typewriter","a":"Leroy Anderson","t":"Comedic instrumental","v":"ABQakA2BQrk","c":1},
+{"s":"Hungarian Dance No. 5","a":"Johannes Brahms","t":"Energetic orchestral","v":"3X9LvC9WkkQ","c":1},
+{"s":"Celebration","a":"Forrest Frank","t":"Christian pop","v":"1I2AMD12FTE","r":1},
+{"s":"Your Way's Better","a":"Forrest Frank","t":"Christian pop","v":"T1LRsp8qBY0","r":1},
+{"s":"UP!","a":"Forrest Frank & Connor Price","t":"Christian pop","v":"wCw-W-2Rs0k","r":1},
+{"s":"Never Get Used to This","a":"Forrest Frank & JVKE","t":"Christian pop","v":"OUvQ4Fw3KA0","r":1},
+{"s":"Nothing Else","a":"Forrest Frank & Thomas Rhett","t":"Christian pop","v":"-d_WKpJGHu0","r":1},
+{"s":"No L's","a":"Forrest Frank","t":"Christian pop","v":"00GzIlGwfUY"},
+{"s":"God Is Good","a":"Forrest Frank","t":"Christian pop","v":"o3ETVqqSXTc"},
+{"s":"Lemonade","a":"Forrest Frank & The Figs","t":"Christian pop","v":"3wsf6eUdIVw","r":1},
+{"s":"Sunrise","a":"Forrest Frank","t":"Christian pop","v":"UIlDpO_5P_s"},
+{"s":"Good Good Life","a":"Kevin Winebarger","t":"Christian pop","v":"UPcTNRWqfUQ","r":1},
+{"s":"I Just Need U.","a":"TobyMac","t":"Christian pop","v":"4wNpOeakhEM"},
+{"s":"Move (Keep Walkin')","a":"TobyMac","t":"Christian pop","v":"MX1G71WK-FA","r":1},
+{"s":"Everything","a":"TobyMac","t":"Christian pop","v":"QurQEiOAQjA","r":1},
+{"s":"Help Is on the Way (Maybe Midnight)","a":"TobyMac","t":"Christian pop","v":"aVgetIvEIAs"},
+{"s":"Lights Shine Bright","a":"TobyMac & Hollyn","t":"Christian pop","v":"d17hi1s6Tgg"},
+{"s":"The Elements","a":"TobyMac","t":"Christian pop","v":"pIR24ubUf0E"},
+{"s":"Love Broke Thru","a":"TobyMac","t":"Christian pop","v":"44l9PRI4c2M"},
+{"s":"Me Without You","a":"TobyMac","t":"Christian pop","v":"8qGa5rIOB28","r":1},
+{"s":"Fix My Eyes","a":"for KING & COUNTRY","t":"Christian pop","v":"Yd2we03Sy4I","r":1},
+{"s":"Together","a":"for KING & COUNTRY","t":"Christian pop","v":"lR1Hk0FVi_k"},
+{"s":"Relate","a":"for KING & COUNTRY","t":"Christian pop","v":"Y7CnoV6P6zc"},
+{"s":"Amen","a":"for KING & COUNTRY","t":"Christian pop","v":"jThYchneZvw","r":1},
+{"s":"Best News Ever","a":"MercyMe","t":"Christian pop","v":"acbcKrnnJAk"},
+{"s":"Greater","a":"MercyMe","t":"Christian pop","v":"GXI0B4iMLuU","r":1},
+{"s":"Grace Got You","a":"MercyMe & John Reuben","t":"Christian pop","v":"xtiUjNT_vAM","r":1},
+{"s":"Good Feeling","a":"Austin French","t":"Christian pop","v":"KqrkCvzqpMI","r":1},
+{"s":"Freedom Hymn","a":"Austin French","t":"Christian pop","v":"r-VfFTVu-6E"},
+{"s":"Next to Me","a":"Jordan Feliz","t":"Christian pop","v":"3MKP3SkzkIA","r":1},
+{"s":"The River","a":"Jordan Feliz","t":"Christian pop","v":"9Rrcnj1gf7I"},
+{"s":"Glorify","a":"Jordan Feliz","t":"Christian pop","v":"fyE6OIcFXMI"},
+{"s":"Fake It","a":"Tauren Wells & Aaron Cole","t":"Christian pop","v":"kAKofH6XfWs","r":1},
+{"s":"Sunday Morning Feeling","a":"Apollo LTD & Ryan Stevenson","t":"Christian pop","v":"kectZGXcuZI","r":1},
+{"s":"Light It Up","a":"Terrian","t":"Christian pop","v":"ZVks2teCR9c","r":1},
+{"s":"The Good Life","a":"The Young Escape","t":"Christian pop","v":"l5JkzYrDY04","r":1},
+{"s":"Sundays","a":"Josiah Queen","t":"Christian pop","v":"Xcy7L3AFUoQ"},
+{"s":"Every Little Thing","a":"Hillsong Young & Free","t":"Christian dance / electronic","v":"EXKXZxcA28k","r":1},
+{"s":"Real Love","a":"Hillsong Young & Free","t":"Christian dance / electronic","v":"t0kmvXlDBYI","r":1},
+{"s":"Love Won't Let Me Down","a":"Hillsong Young & Free","t":"Christian dance / electronic","v":"ZFG0j23FluQ","r":1},
+{"s":"Let Go","a":"Hillsong Young & Free","t":"Christian dance / electronic","v":"8k2d3xIvSMg","r":1},
+{"s":"This Is Living","a":"Hillsong Young & Free & Lecrae","t":"Christian dance / electronic","v":"tsJEmLkphrI","r":1},
+{"s":"Where You Are","a":"Hillsong Young & Free","t":"Christian dance / electronic","v":"cwoZ-ntsRgM"},
+{"s":"P E A C E (Remix)","a":"Hillsong Young & Free","t":"Christian dance / electronic","v":"YTA8u4mzdCs"},
+{"s":"Higher","a":"Capital Kings","t":"Christian dance / electronic","v":"mKs2KYxJ0yk","r":1},
+{"s":"All Good","a":"Capital Kings","t":"Christian dance / electronic","v":"lTPMJw7UnFg","r":1},
+{"s":"Don't Wanna Wake Up","a":"Capital Kings","t":"Christian dance / electronic","v":"M6p35kaRgbw"},
+{"s":"Fireblazin","a":"Capital Kings","t":"Christian dance / electronic","v":"osWrcxnIV_I","r":1},
+{"s":"You'll Never Be Alone","a":"Capital Kings","t":"Christian dance / electronic","v":"klf_k_pxWoE"},
+{"s":"I Feel So Alive","a":"Capital Kings","t":"Christian dance / electronic","v":"kdRI1A7F_pI","r":1},
+{"s":"Adventure","a":"Matthew Parker","t":"Christian dance / electronic","v":"8y6sONFwOSw","r":1},
+{"s":"Higher","a":"Unspoken","t":"Christian dance / electronic","v":"QqkV0kp20Hs"},
+{"s":"Ready Set Go","a":"Royal Tailor & Capital Kings","t":"Christian dance / electronic","v":"vgkzlu-FaMU","r":1},
+{"s":"Not My Style (R3HAB Remix)","a":"Sarah Reeves","t":"Christian dance / electronic","v":"TrNzS3qZVko","r":1},
+{"s":"Chainsaw","a":"Family Force 5 & Tedashii","t":"Christian dance / electronic","v":"qdJicpjitMM","r":1},
+{"s":"Cray Button","a":"Family Force 5","t":"Christian dance / electronic","v":"0rX23_xaWjU"},
+{"s":"F-I-R-E","a":"Press Play","t":"Christian dance / electronic","v":"y-eemBsQoI4","r":1},
+{"s":"Coming In Hot","a":"Andy Mineo & Lecrae","t":"Christian hip-hop","v":"N2mqbhpSfdg","r":1},
+{"s":"You Can't Stop Me","a":"Andy Mineo","t":"Christian hip-hop","v":"bvcQeXT_upM","r":1},
+{"s":"Working On It","a":"Andy Mineo & Chandler Moore","t":"Christian hip-hop","v":"fItAf4Pf4d4"},
+{"s":"Uno Uno Seis","a":"Andy Mineo","t":"Christian hip-hop","v":"PpSRCcR_dQo","r":1},
+{"s":"10K","a":"KB","t":"Christian hip-hop","v":"5f6Q29S_Azk","r":1},
+{"s":"Armies","a":"KB","t":"Christian hip-hop","v":"LC4Td0j3h-U","r":1},
+{"s":"Sideways","a":"KB & Lecrae","t":"Christian hip-hop","v":"PNV8c3-1668"},
+{"s":"I Believe","a":"KB","t":"Christian hip-hop","v":"oFKBLzg1uak"},
+{"s":"No Chains","a":"KB","t":"Christian hip-hop","v":"rUsaOOKIZjw"},
+{"s":"Blessings","a":"Lecrae & Ty Dolla $ign","t":"Christian hip-hop","v":"i58IH2D8sWQ"},
+{"s":"I'll Find You","a":"Lecrae & Tori Kelly","t":"Christian hip-hop","v":"Jv8IqJm6q7w"},
+{"s":"Get Back Right","a":"Lecrae","t":"Christian hip-hop","v":"cfDsvpY-PSI"},
+{"s":"Automatic","a":"Hulvey & Connor Price","t":"Christian hip-hop","v":"ntG0waMcBYk","r":1},
+{"s":"Can't Tell It All","a":"Hulvey","t":"Christian hip-hop","v":"UyHh9tSU7JA","r":1},
+{"s":"Love Everybody","a":"PEABOD & Tedashii","t":"Christian hip-hop","v":"Rs1jz65M5F0","r":1},
+{"s":"Lights in the City","a":"Tedashii","t":"Christian hip-hop","v":"nwdzjRua0_A","r":1},
+{"s":"Fight for Me","a":"GAWVI & Lecrae","t":"Christian hip-hop","v":"LYU9RWkvhwo"},
+{"s":"War Cry","a":"Social Club Misfits & Tauren Wells","t":"Christian hip-hop","v":"ByVOjAuH8qQ"},
+{"s":"Jireh (My Provider)","a":"Limoblaze, Lecrae & Happi","t":"Christian hip-hop","v":"C_rjNGjckUc","r":1},
+{"s":"Talk & Do","a":"Limoblaze & Ada Ehi","t":"Christian hip-hop","v":"RFRs0Sl0P4k","r":1},
+{"s":"Praise","a":"Elevation Worship","t":"Praise & gospel","v":"raFnjGVkHe8","r":1},
+{"s":"Goodbye Yesterday","a":"Elevation Rhythm & Gracie Binion","t":"Praise & gospel","v":"qOD9M95_fS0","r":1},
+{"s":"Praises (Remix)","a":"Elevation Rhythm & Forrest Frank","t":"Praise & gospel","v":"PpIpFx4ubHE","r":1},
+{"s":"Washed","a":"Elevation Rhythm","t":"Praise & gospel","v":"JjgkhHlTROQ"},
+{"s":"I Thank God","a":"Maverick City Music & UPPERROOM","t":"Praise & gospel","v":"LM1qrx0Huds","r":1},
+{"s":"Happy","a":"Tasha Cobbs Leonard","t":"Praise & gospel","v":"q65JunMhWO8","r":1},
+{"s":"Love Theory","a":"Kirk Franklin","t":"Praise & gospel","v":"3aD8OK07iIY","r":1},
+{"s":"I Smile","a":"Kirk Franklin","t":"Praise & gospel","v":"Z8SPwT3nQZ8","r":1},
+{"s":"Stomp","a":"Kirk Franklin","t":"Praise & gospel","v":"G7dbKMur5-g","r":1},
+{"s":"Every Praise","a":"Hezekiah Walker","t":"Praise & gospel","v":"UuuZMg6NVeA"},
+{"s":"Shackles (Praise You)","a":"Coby James & Evvie McKinney","t":"Praise & gospel","v":"4pd35RuRdAE","r":1},
+{"s":"Count 'Em","a":"Brandon Lake","t":"Praise & gospel","v":"a6Ti41hJ5fQ"},
+{"s":"House of the Lord","a":"Phil Wickham","t":"Praise & gospel","v":"h8uKldEUrPE","r":1},
+{"s":"This Is Amazing Grace","a":"Phil Wickham","t":"Praise & gospel","v":"XFRjr_x-yxU"},
+{"s":"So So Good","a":"Phil Wickham","t":"Praise & gospel","v":"oxsTvuP1w_k","r":1},
+{"s":"Mission: Impossible Theme","a":"The Piano Guys","t":"Instrumental / cinematic","v":"9p0BqUcQ7i0","r":1},
+{"s":"Beethoven's 5 Secrets","a":"The Piano Guys","t":"Instrumental / cinematic","v":"mJ_fkw5j-t0"},
+{"s":"Cello Wars","a":"The Piano Guys","t":"Instrumental / cinematic","v":"BgAlQuqzl8o","r":1},
+{"s":"Roundtable Rival","a":"Lindsey Stirling","t":"Instrumental / cinematic","v":"jvipPYFebWc","r":1},
+{"s":"Master of Tides","a":"Lindsey Stirling","t":"Instrumental / cinematic","v":"RrutzRWXkKs","r":1},
+{"s":"The Arena","a":"Lindsey Stirling","t":"Instrumental / cinematic","v":"4MCjU-Du3eI"},
+{"s":"Monkeys Spinning Monkeys","a":"Kevin MacLeod","t":"Instrumental / cinematic","v":"LrM_Y39Gmhk","r":1},
+{"s":"Fluffing a Duck","a":"Kevin MacLeod","t":"Instrumental / cinematic","v":"XhCARou6mRI","r":1},
+{"s":"Sneaky Snitch","a":"Kevin MacLeod","t":"Instrumental / cinematic","v":"QrqjLoPbnyY","r":1},
+{"s":"The Avengers","a":"Alan Silvestri","t":"Instrumental / cinematic","v":"XNCQZ0wxphY","r":1}],BANK=[{"s":"OKAY!","a":"Forrest Frank","t":"Christian","v":"vEe1D-QFNhY"},
+{"s":"Heaven On My Mind","a":"TobyMac & Forrest Frank","t":"Christian","v":"nfpXtayaXEQ"},
+{"s":"GOD'S GOT MY BACK","a":"Forrest Frank","t":"Christian pop","v":"BqDLebwD_qI"},
+{"s":"DROP!","a":"Forrest Frank","t":"Christian","v":"cLY-kv9d704"},
+{"s":"The Hard Times","a":"TobyMac","t":"Christian","v":"jr4VUcNjuGk"},
+{"s":"Til the Day I Die","a":"TobyMac","t":"Christian","v":"LWLZ_MrPplk"},
+{"s":"JESUS IS COMING BACK SOON","a":"Forrest Frank & Josiah Queen","t":"Christian","v":"A42LnRppG1c"},
+{"s":"Speak Life","a":"TobyMac","t":"Christian pop","v":"ZeBv9r92VQ0"},
+{"s":"HEAVEN ON THIS EARTH","a":"Forrest Frank & Torey D'Shaun","t":"Christian","v":"EgwKah0xTLA"},
+{"s":"Cornerstone","a":"TobyMac","t":"Christian","v":"Ws5Jnoq96qo"},
+{"s":"Scars","a":"TobyMac","t":"Christian hip-hop","v":"yVj8DogtbVY"},
+{"s":"The Goodness","a":"TobyMac & Blessing Offor","t":"Christian","v":"-L5xi8DbQ5c"},
+{"s":"Jesus Freak (Apple Music Session)","a":"Josiah Queen & TobyMac","t":"Christian","v":"gKa3YubeHso"},
+{"s":"Backseat Driver","a":"TobyMac","t":"Christian","v":"kME_Q5V82Us"},
+{"s":"God Only Knows","a":"for KING & COUNTRY","t":"Christian","v":"Q5cPQg3oq-o"},
+{"s":"The Proof of Your Love","a":"for KING & COUNTRY","t":"Christian","v":"b-2dKOfbC9c"},
+{"s":"Burn The Ships","a":"for KING & COUNTRY","t":"Christian","v":"pOVrOuKVBuY"},
+{"s":"Shoulders","a":"for KING & COUNTRY","t":"Christian","v":"TfiYWaeAcRw"},
+{"s":"Priceless","a":"for KING & COUNTRY","t":"Christian","v":"xu5HGgrskQg"},
+{"s":"Fight On, Fighter","a":"for KING & COUNTRY","t":"Christian","v":"7bi-dmilgaE"},
+{"s":"Even If","a":"MercyMe","t":"Christian","v":"B6fA35Ved-Y"},
+{"s":"Make It Well","a":"MercyMe","t":"Christian","v":"xLrF-ml7uks"},
+{"s":"Word of God Speak","a":"MercyMe","t":"Christian","v":"wrPKSZCnXDM"},
+{"s":"I Can Only Imagine","a":"MercyMe","t":"Christian","v":"N_lrrq_opng"},
+{"s":"Flawless","a":"MercyMe","t":"Christian","v":"wjLlLPZderk"},
+{"s":"Oh Death","a":"MercyMe","t":"Christian","v":"naj4EH5UPHI"},
+{"s":"Dear Younger Me","a":"MercyMe","t":"Christian","v":"-l70C3ePyIQ"},
+{"s":"All of Creation","a":"MercyMe","t":"Christian","v":"ajrt0lZJf5c"},
+{"s":"GO! GO! GO!","a":"Forrest Frank, KB & Lecrae","t":"Christian","v":"kgQYk5nhs6A"},
+{"s":"I'm Turnt","a":"Lecrae","t":"Christian hip-hop","v":"6FZ349lnzWA"},
+{"s":"WALK","a":"Hulvey & Lecrae","t":"Christian hip-hop","v":"gPUENbTGDbs"},
+{"s":"Your Power","a":"Lecrae & Tasha Cobbs Leonard","t":"Christian hip-hop","v":"JJhacXgWBJ0"},
+{"s":"Drown","a":"Lecrae","t":"Christian hip-hop","v":"8j4pZPQhHBk"},
+{"s":"Nothing But The Blood","a":"Forrest Frank & Lecrae","t":"Christian","v":"ZTxh0t9XTFA"},
+{"s":"Not Today Satan","a":"KB","t":"Christian hip-hop","v":"_EZ2K9LBIL8"},
+{"s":"King Jesus","a":"KB & nobigdyl.","t":"Christian hip-hop","v":"4-F9i5uNxho"},
+{"s":"Let It Reign","a":"KB","t":"Christian hip-hop","v":"Ojv4Q26nvVw"},
+{"s":"Miracles","a":"KB & Lecrae","t":"Christian hip-hop","v":"g4WoIHtAanU"},
+{"s":"Monster","a":"KB","t":"Christian hip-hop","v":"2XnyGnP8M0Q"},
+{"s":"Let Go Let God (The Anthem)","a":"1K Phew, Hulvey & KB","t":"Christian","v":"D20h6IhKis8"},
+{"s":"ABOVE IT","a":"Andy Mineo, Wordsplayed & Magic & Bird","t":"Christian hip-hop","v":"5ol0VZyEnss"},
+{"s":"Okayyy We Back","a":"Andy Mineo & Mark Morrison","t":"Christian hip-hop","v":"0E_rwzRb5uQ"},
+{"s":"Been About It","a":"Andy Mineo","t":"Christian hip-hop","v":"4bF4cU99W0g"},
+{"s":"DUNK CONTEST (MAGIC BIRD)","a":"Andy Mineo & Wordsplayed","t":"Christian hip-hop","v":"XVqmKLkwKXI"},
+{"s":"NO LONGER BOUND","a":"Forrest Frank & Hulvey","t":"Christian","v":"zweTWjGa3rM"},
+{"s":"Altar","a":"Hulvey & Forrest Frank","t":"Christian","v":"D9Ol15yaf_4"},
+{"s":"BRING HEAVEN DOWN","a":"Hulvey","t":"Christian","v":"uvbcjoC5Uc4"},
+{"s":"RAIN ON ME","a":"Hulvey & Alex Jean","t":"Christian","v":"-_0aCkw5NMQ"},
+{"s":"All For You","a":"Hulvey","t":"Christian","v":"kZA2Z6T6p3Q"},
+{"s":"Beautiful","a":"Hulvey","t":"Christian hip-hop","v":"zDsE4BPuFRQ"},
+{"s":"Love Like That","a":"Hulvey, Torey D'Shaun & Alex Jean","t":"Christian hip-hop","v":"uKUdN23FUZA"},
+{"s":"Fly Away","a":"Forrest Frank & Hulvey","t":"Christian","v":"sXYWIXKyyIg"},
+{"s":"Northern Sky","a":"Capital Kings","t":"Christian pop","v":"mektcFJjLMc"},
+{"s":"In the Wild","a":"Capital Kings","t":"Christian pop","v":"EDZWlnkqQew"},
+{"s":"Believer","a":"Capital Kings","t":"Christian pop","v":"PbqudfRR058"},
+{"s":"I Can't Quit","a":"Capital Kings","t":"Christian pop","v":"T_WlRrJSOT8"},
+{"s":"Love Is on Our Side","a":"Capital Kings","t":"Christian pop","v":"Kv6uKu1itoo"},
+{"s":"Rip It Up","a":"Capital Kings","t":"Christian pop","v":"lNzrWNjEQjk"},
+{"s":"Into Your Arms","a":"Capital Kings","t":"Christian pop","v":"D_0B7POXzSQ"},
+{"s":"back to you.","a":"Capital Kings","t":"Christian pop","v":"ujSYDMia-ww"},
+{"s":"Bird's Eye View","a":"Matthew Parker","t":"Christian","v":"Gfx5wgckjyg"},
+{"s":"Fade","a":"Joshua Micah & Matthew Parker","t":"Christian pop","v":"lMIy-2J1eds"},
+{"s":"Never Giving Up On You","a":"Matthew Parker","t":"Christian dance / electronic","v":"peyG6Idi758"},
+{"s":"Roses","a":"Matthew Parker","t":"Christian pop","v":"1tZrTWwWlE4"},
+{"s":"Ebb & Flow","a":"Matthew Parker & Xander Sallows","t":"Christian","v":"OaJrMhRCwZI"},
+{"s":"I Won’t Look Back","a":"Matthew Parker","t":"Christian dance / electronic","v":"HsoFyjm0dK4"},
+{"s":"Snapshot","a":"Matthew Parker","t":"Christian pop","v":"ZBq63s87oRk"},
+{"s":"Hills and Valleys","a":"Tauren Wells","t":"Christian","v":"p4rRCjrAyCs"},
+{"s":"We Go","a":"Matthew Parker","t":"Christian dance / electronic","v":"17S3-HJwhI8"},
+{"s":"Known","a":"Tauren Wells","t":"Christian","v":"xckDgX8xNfg"},
+{"s":"Take It All Back","a":"Tauren Wells, We The Kingdom & Davies.","t":"Christian","v":"b0JEJjloUas"},
+{"s":"How Great","a":"Tauren Wells & Phil Wickham","t":"Christian","v":"qyWYx275Giw"},
+{"s":"Joy In The Morning","a":"Tauren Wells","t":"Christian","v":"-0NLneSBJg4"},
+{"s":"Bless Your Name","a":"Tauren Wells","t":"Christian","v":"Vzna_oosw1c"},
+{"s":"God's Not Done with You","a":"Tauren Wells","t":"Christian","v":"cVHrkYBEgFM"},
+{"s":"Let The Church Sing","a":"Tauren Wells","t":"Christian","v":"YYDDyoVcRDk"},
+{"s":"Changed","a":"Jordan Feliz","t":"Christian","v":"BGPMX4zU9jc"},
+{"s":"Praise God For That","a":"Jordan Feliz","t":"Christian","v":"SNNz4qrYtik"},
+{"s":"Witness","a":"Jordan Feliz","t":"Christian","v":"wgD92xLlNGs"},
+{"s":"Beloved","a":"Jordan Feliz","t":"Christian","v":"pgJFUW3VenY"},
+{"s":"Jesus Is Coming Back","a":"Jordan Feliz","t":"Christian pop","v":"pPo4wuQolTQ"},
+{"s":"Faith","a":"Jordan Feliz","t":"Christian","v":"osaAQ5UT8_M"},
+{"s":"180","a":"Jordan Feliz","t":"Christian","v":"ewJOH7-TLX0"},
+{"s":"Streets of Gold","a":"Jordan Feliz","t":"Christian","v":"GDNo-lJlw4I"},
+{"s":"Hard Fought Hallelujah","a":"Brandon Lake & Jelly Roll","t":"Christian","v":"YJNFAaWJhp0"},
+{"s":"Gratitude","a":"Brandon Lake","t":"Christian","v":"dQdfs5S6jyA"},
+{"s":"That's Who I Praise","a":"Brandon Lake","t":"Christian","v":"hefLdjeclSs"},
+{"s":"How Good God Is","a":"Brandon Lake","t":"Christian","v":"HZNeoCBLOLw"},
+{"s":"I Know A Name","a":"Elevation Worship, Chris Brown & Brandon Lake","t":"Christian","v":"2wJKiOEdUsk"},
+{"s":"The Jesus I Know Now","a":"Brandon Lake & Lainey Wilson","t":"Christian","v":"zU4RqJ8jfBc"},
+{"s":"The Author","a":"Brandon Lake & Nick Jonas","t":"Christian","v":"oRw4PqBzGc0"},
+{"s":"God I'm Just Grateful","a":"Elevation Worship & Chandler Moore","t":"Christian","v":"YbGFYaA0SbY"},
+{"s":"When A Cowboy Prays","a":"Brandon Lake & Cody Johnson","t":"Christian","v":"MC6FYj7zdWY"},
+{"s":"Trust In God","a":"Elevation Worship","t":"Christian","v":"iJE4yahElBQ"},
+{"s":"Jesus Be The Name","a":"Elevation Worship","t":"Christian","v":"qGq8dAhRFEA"},
+{"s":"Do It Again","a":"Elevation Worship","t":"Christian","v":"0B_lnQIITxU"},
+{"s":"Worthy","a":"Elevation Worship","t":"Christian","v":"Ak5WTb-mgeA"},
+{"s":"LION","a":"Elevation Worship","t":"Christian","v":"2go_dOJVwc4"},
+{"s":"See a Victory","a":"Elevation Worship","t":"Christian","v":"YNd-PbVhnvA"},
+{"s":"More Than Able","a":"Elevation Worship","t":"Christian","v":"cihK6Eb-JLs"},
+{"s":"AMAZING!","a":"ELEVATION RHYTHM & Josiah Queen","t":"Christian","v":"30lZMGp7KQI"},
+{"s":"THANK GOD I'M FREE","a":"ELEVATION RHYTHM & Lizzie Morgan","t":"Christian","v":"Ok3CunjHKLI"},
+{"s":"At The Altar","a":"ELEVATION RHYTHM, Tiffany Hudson & Abbie Gamboa","t":"Christian","v":"H-icFK94m4Q"},
+{"s":"TAKEOVER","a":"ELEVATION RHYTHM & Jonathan Stamper","t":"Christian","v":"1Iqd1hhpDVM"},
+{"s":"FATHER'S HOUSE","a":"ELEVATION RHYTHM","t":"Christian","v":"rOIqi2m89MA"},
+{"s":"WELCOME HOME","a":"ELEVATION RHYTHM & SEU Worship","t":"Christian","v":"q_T_-Lh8AFI"},
+{"s":"This Is The Gospel","a":"ELEVATION RHYTHM & Joe L Barnes","t":"Christian","v":"MxkRtZyFO7o"},
+{"s":"TAKEOVER PT. 2","a":"ELEVATION RHYTHM & Jonathan Stamper","t":"Christian","v":"1Iqd1hhpDVM"},
+{"s":"Homesick For Heaven","a":"Phil Wickham","t":"Christian","v":"mPLDMAswKf8"},
+{"s":"What An Awesome God","a":"Phil Wickham","t":"Christian","v":"sT5whoRt4wA"},
+{"s":"God Rest Ye Merry Gentlemen","a":"Phil Wickham","t":"Christian","v":"K01cCKfA-6M"},
+{"s":"The King Is In The Room","a":"Phil Wickham","t":"Christian","v":"DmSjAPsxSns"},
+{"s":"It Really Is Amazing Grace","a":"Phil Wickham & Crowder","t":"Christian","v":"JdCkPewFsc8"},
+{"s":"Living Hope","a":"Phil Wickham","t":"Christian","v":"u-1fwZtKJSM"},
+{"s":"Sunday Is Coming","a":"Phil Wickham","t":"Christian","v":"PJeiyCbVn6k"},
+{"s":"This Is Our God","a":"Phil Wickham","t":"Christian","v":"nPDzQyk76PQ"},
+{"s":"This Time","a":"Kirk Franklin & GloRilla","t":"Praise & gospel","v":"gOvn4KnTjMg"},
+{"s":"Melodies from Heaven","a":"Kirk Franklin","t":"Christian","v":"_OZ5slPSk2E"},
+{"s":"Imagine Me","a":"Kirk Franklin","t":"Christian","v":"I66SDeRQSJ4"},
+{"s":"Lean On Me","a":"Kirk Franklin & The Family","t":"Christian","v":"j8eSbGn9Lqs"},
+{"s":"Overcomer","a":"Mandisa","t":"Christian","v":"b8VoUYtx0kw"},
+{"s":"Good Morning","a":"Mandisa","t":"Christian","v":"eB0RS_Ai1gQ"},
+{"s":"Stronger","a":"Mandisa","t":"Christian","v":"MrcIN54E7Kk"},
+{"s":"Way Maker","a":"Mandisa","t":"Christian","v":"yNAAVPxjxbY"},
+{"s":"Bleed the Same","a":"Mandisa","t":"Christian","v":"HVKuA1s5I3o"},
+{"s":"Broken Hallelujah","a":"Mandisa","t":"Praise & gospel","v":"G_Fph4Fxz4s"},
+{"s":"Press On","a":"Mandisa","t":"Christian","v":"SXxBqbTM-2U"},
+{"s":"Unfinished","a":"Mandisa","t":"Christian","v":"Ejycllx5iwA"},
+{"s":"Gold","a":"Britt Nicole","t":"Christian pop","v":"p9PjrtcHJPo"},
+{"s":"The Sun Is Rising","a":"Britt Nicole","t":"Christian pop","v":"RNEXGR01OqI"},
+{"s":"Ready or Not","a":"Britt Nicole","t":"Christian pop","v":"fccqaKTz3Ko"},
+{"s":"Set the World On Fire","a":"Britt Nicole","t":"Praise & gospel","v":"fMO-SRLsGIc"},
+{"s":"All This Time","a":"Britt Nicole","t":"Christian pop","v":"HmTGLdSW5Sw"},
+{"s":"The Lost Get Found","a":"Britt Nicole","t":"Christian pop","v":"GO2prEoATH8"},
+{"s":"Walk On the Water","a":"Britt Nicole","t":"Christian pop","v":"qE7PjA01rI0"},
+{"s":"You Say","a":"Lauren Daigle","t":"Christian","v":"sIaT8Jl2zpI"},
+{"s":"Through Your Eyes","a":"Britt Nicole","t":"Christian pop","v":"WJzaQP1GmEc"},
+{"s":"Rescue","a":"Lauren Daigle","t":"Christian","v":"gYR0xP1j4PY"},
+{"s":"Light of the World","a":"Lauren Daigle","t":"Christian","v":"_cLhaZIBSpo"},
+{"s":"Let It Be A Hallelujah","a":"Lauren Daigle","t":"Christian","v":"BvfPK0gCdUc"},
+{"s":"Look Up Child","a":"Lauren Daigle","t":"Christian","v":"7NAYz0zh_Es"},
+{"s":"Trust in You","a":"Lauren Daigle","t":"Christian","v":"qv-SXz_exKE"},
+{"s":"Thank God I Do","a":"Lauren Daigle","t":"Christian pop","v":"wfR6XLXRNy0"},
+{"s":"Beautiful Day","a":"Jamie Grace","t":"Christian pop","v":"uPy0ctqMwE0"},
+{"s":"Hold Me","a":"Jamie Grace","t":"Christian pop","v":"ISgr8SgCYbY"},
+{"s":"You Lead","a":"Jamie Grace","t":"Christian pop","v":"JFmSzL2ppvg"},
+{"s":"Show Jesus","a":"Jamie Grace","t":"Christian pop","v":"x4p9CdXCPWE"},
+{"s":"God Girl","a":"Jamie Grace","t":"Christian pop","v":"ftgPJyG5_L4"},
+{"s":"Do Life Big","a":"Jamie Grace","t":"Christian pop","v":"gXmgbTeY0xU"},
+{"s":"Holding On","a":"Jamie Grace","t":"Christian pop","v":"c3zK8LKMuXk"},
+{"s":"The Happy Song","a":"Jamie Grace","t":"Christian pop","v":"nabrmNTrBiU"},
+{"s":"God's Not Dead (Like a Lion)","a":"Newsboys","t":"Christian pop","v":"S_OTz-lpDjw"},
+{"s":"We Believe","a":"Newsboys","t":"Christian","v":"WjZ01FcK0yk"},
+{"s":"Shine","a":"Newsboys","t":"Christian","v":"5gl1xu1wCN4"},
+{"s":"Your Love Never Fails","a":"Newsboys","t":"Christian pop","v":"SgQ6vWEhH5E"},
+{"s":"Breakfast","a":"Newsboys","t":"Christian","v":"Y82az2wyolY"},
+{"s":"Guilty","a":"Newsboys","t":"Christian","v":"Dq1-lX9U95I"},
+{"s":"Revelation Song","a":"Newsboys","t":"Christian pop","v":"KQVCBPGw_vs"},
+{"s":"Born Again (Born Again Single Version)","a":"Newsboys","t":"Christian pop","v":"us4VSFAKuPY"},
+{"s":"Holy Water","a":"We The Kingdom","t":"Christian","v":"l0xhhG1Hyos"},
+{"s":"God So Loved","a":"We The Kingdom","t":"Christian","v":"f0Lgnddy12c"},
+{"s":"Rescue Me","a":"We The Kingdom","t":"Christian","v":"u6yxJ4fGP2s"},
+{"s":"Don't Tread on Me","a":"We The Kingdom","t":"Christian","v":"9dowS2k2TS4"},
+{"s":"Jesus Does","a":"We The Kingdom","t":"Christian","v":"baz5tuV7X2Q"},
+{"s":"Miracle Power","a":"We The Kingdom","t":"Christian","v":"G34da6LqLPY"},
+{"s":"Child Of Love","a":"We The Kingdom","t":"Christian","v":"jLUM48jPBBw"},
+{"s":"Peace","a":"Bethel Music & We The Kingdom","t":"Christian","v":"uW6xcmqfiY4"},
+{"s":"Meet Me In The Valley","a":"Tasha Layton","t":"Christian","v":"uLas2emT-SY"},
+{"s":"Worship Through It","a":"Tasha Layton","t":"Christian pop","v":"cBw1ZmBi7ZI"},
+{"s":"Never","a":"Tasha Layton","t":"Christian pop","v":"KKwTxaO2djc"},
+{"s":"Thank You Isn't Enough","a":"Tasha Layton","t":"Christian","v":"Mdyslz-4HEw"},
+{"s":"Singing In The Dark","a":"Tasha Layton","t":"Christian","v":"jBT73gyrRDk"},
+{"s":"I'm So Blessed","a":"CAIN","t":"Christian","v":"Q4exKwB0WRk"},
+{"s":"Thank You For My Whole Life","a":"CAIN","t":"Christian","v":"UZe83RtVtss"},
+{"s":"Rise Up (Lazarus)","a":"CAIN","t":"Christian","v":"8RIZlNYl4ok"},
+{"s":"Any More","a":"CAIN","t":"Christian","v":"qnqWwE8zJBQ"},
+{"s":"Friend in Jesus","a":"CAIN","t":"Christian","v":"_1D5C0kid2g"},
+{"s":"Yes He Can","a":"CAIN","t":"Christian","v":"KtKBkpbOLPE"},
+{"s":"The Commission","a":"CAIN","t":"Christian","v":"APATH3ea-D0"},
+{"s":"In Jesus Name (God Of Possible)","a":"Katy Nichole","t":"Christian","v":"ihrUIPfvTh8"},
+{"s":"When I Fall","a":"Katy Nichole","t":"Christian","v":"EH87xXauLoI"},
+{"s":"SAFE AND SOUND","a":"Forrest Frank & CAIN","t":"Christian","v":"0-p38m4uP8s"},
+{"s":"Have Your Way","a":"Katy Nichole","t":"Christian","v":"IFi64SKCJjE"},
+{"s":"Hold On","a":"Katy Nichole","t":"Christian","v":"fxjofrjnfXU"},
+{"s":"I Found Jesus","a":"Katy Nichole","t":"Christian","v":"6oST4hERIxc"},
+{"s":"God Is In This Story","a":"Katy Nichole & Big Daddy Weave","t":"Christian","v":"ryD3D9X2myk"},
+{"s":"Healing Now","a":"Katy Nichole","t":"Christian","v":"R9N8Akg1abY"},
+{"s":"My God Can","a":"Katy Nichole & Naomi Raine","t":"Christian","v":"UnsdMC8gipU"},
+{"s":"God Story","a":"Anne Wilson","t":"Christian","v":"RYps57NWaaI"},
+{"s":"My Jesus","a":"Anne Wilson","t":"Christian","v":"FW5o2uBeMWQ"},
+{"s":"Carry Me","a":"Anne Wilson","t":"Christian","v":"PSHG4iIhHAI"},
+{"s":"Strong","a":"Anne Wilson","t":"Christian","v":"iFk2iYq4Zjk"},
+{"s":"Sunday Sermons","a":"Anne Wilson","t":"Christian","v":"evx-u_rpX70"},
+{"s":"Who I Am To You","a":"Anne Wilson","t":"Christian","v":"kRefAnZP6Cs"},
+{"s":"Living Water","a":"Anne Wilson","t":"Christian","v":"depXVe6MFk8"},
+{"s":"Lord & Savior","a":"Sam Rivera & Limoblaze","t":"Christian hip-hop","v":"GYEyYAG3TQM"},
+{"s":"LIKE WATER","a":"Forrest Frank & Limoblaze","t":"Christian pop","v":"eIo9RB0M5Ds"},
+{"s":"Holy Father","a":"Limoblaze","t":"Christian","v":"5wyeyAGsRfk"},
+{"s":"Pretty Day","a":"Limoblaze & Madison Ryann Ward","t":"Christian","v":"zg5ZAB94vMA"},
+{"s":"Your Love","a":"Limoblaze","t":"Christian","v":"KH0IiZ80-XQ"},
+{"s":"Desire","a":"Limoblaze & Emandiong","t":"Christian","v":"TZtNUxLxVjs"},
+{"s":"No Greater Love","a":"Limoblaze & Joe L Barnes","t":"Christian","v":"3XuhuXiQxZg"},
+{"s":"For Me","a":"Limoblaze","t":"Christian","v":"NYQyWkQb0B4"},
+{"s":"demons","a":"Josiah Queen","t":"Christian","v":"xwXP0pXGQyU"},
+{"s":"Dusty Bibles","a":"Josiah Queen","t":"Christian","v":"IM2nMeXvor0"},
+{"s":"Can't Steal My Joy","a":"Josiah Queen","t":"Christian","v":"qiAw7an2opU"},
+{"s":"The Prodigal","a":"Josiah Queen","t":"Christian","v":"3B3hC706X90"},
+{"s":"judas","a":"Josiah Queen","t":"Christian","v":"bzbH9pTz_rI"},
+{"s":"make heaven crowded","a":"Josiah Queen","t":"Christian","v":"DZMDuGKJM54"},
+{"s":"Watch Your Mouth","a":"Josiah Queen","t":"Christian","v":"lNVqKwzW7cc"},
+{"s":"Two Wooden Beams","a":"Josiah Queen","t":"Christian","v":"NYhnmpsognI"},
+{"s":"Come As You Are","a":"Crowder","t":"Christian pop","v":"r2zhf2mqEMI"},
+{"s":"Good God Almighty","a":"Crowder","t":"Christian","v":"6TzECToPYIk"},
+{"s":"Grave Robber","a":"Crowder","t":"Christian","v":"qxnZgM9YXy0"},
+{"s":"Red Letters","a":"Crowder","t":"Christian","v":"E1ohrZaZfTI"},
+{"s":"Somebody Prayed","a":"Crowder","t":"Christian","v":"GVITQPGlI30"},
+{"s":"THE ROCK","a":"Forrest Frank & Crowder","t":"Christian","v":"GyVBooq7ht4"},
+{"s":"All My Hope","a":"Crowder","t":"Christian","v":"7tElvdnId4Q"},
+{"s":"Run Devil Run","a":"Crowder","t":"Christian","v":"US1-R-R9lYQ"},
+{"s":"Truth Be Told","a":"Matthew West","t":"Christian","v":"j4wYkS8Z3Io"},
+{"s":"Back To Jesus","a":"Matthew West","t":"Christian","v":"MGX2S4xU3CM"},
+{"s":"Good","a":"Matthew West","t":"Christian","v":"BquLbLcwrZU"},
+{"s":"Don't Stop Praying","a":"Matthew West","t":"Christian","v":"8r0eA49MZ0w"},
+{"s":"Unashamed","a":"Matthew West","t":"Christian","v":"hdJXHCeHwe0"},
+{"s":"Hello, My Name Is","a":"Matthew West","t":"Christian","v":"ZuJWQzjfU3o"},
+{"s":"The God Who Stays","a":"Matthew West","t":"Christian","v":"QPwd_TQpsHY"},
+{"s":"Firm Foundation (He Won't)","a":"Maverick City Music, Chandler Moore & Cody Carnes","t":"Christian","v":"oscQoMEIpgY"},
+{"s":"Wait On You","a":"Elevation Worship & Maverick City Music","t":"Christian","v":"NRz9PGk6U2U"},
+{"s":"Gracefully Broken","a":"Tasha Cobbs Leonard","t":"Praise & gospel","v":"AzZC3EbH6iE"},
+{"s":"I'm Getting Ready","a":"Tasha Cobbs Leonard","t":"Praise & gospel","v":"2x9efwgb9ag"},
+{"s":"Your Spirit","a":"Tasha Cobbs Leonard","t":"Praise & gospel","v":"BZT8jqsc8lQ"},
+{"s":"Gotta Believe","a":"Tasha Cobbs Leonard","t":"Praise & gospel","v":"yIjWu1UqkNo"},
+{"s":"Already Good (Tasha Slide)","a":"Tasha Cobbs Leonard","t":"Praise & gospel","v":"DYEb2KpWZBo"},
+{"s":"In Spite of Me","a":"Tasha Cobbs Leonard","t":"Praise & gospel","v":"gE15aoHyIl8"},
+{"s":"Church","a":"Tasha Cobbs Leonard & John Legend","t":"Praise & gospel","v":"Wy-hJ0V7v2U"},
+{"s":"The Resistance","a":"Skillet","t":"Christian rock","v":"SKnRdQiH3-k"},
+{"s":"Feel Invincible","a":"Skillet","t":"Christian rock","v":"Qzw6A2WC5Qo"},
+{"s":"Whispers In the Dark","a":"Skillet","t":"Christian rock","v":"B58OBfM-8A4"},
+{"s":"Not Gonna Die","a":"Skillet","t":"Christian rock","v":"njJ7NZMH70M"},
+{"s":"Rise","a":"Skillet","t":"Christian rock","v":"b3jQ0tFqG_0"},
+{"s":"Legendary","a":"Skillet","t":"Christian rock","v":"DApP8dCZOdU"},
+{"s":"Glory Defined","a":"Building 429","t":"Christian pop","v":"GanLxNUEzGU"},
+{"s":"Wobble","a":"Family Force 5","t":"Christian","v":"UH5hUULu4Nk"},
+{"s":"Who Else","a":"Social Club Misfits","t":"Christian hip-hop","v":"ZRgxmRKmjT8"},
+{"s":"God on My Side","a":"Social Club Misfits & Ty Brasel","t":"Christian hip-hop","v":"i2mcoh-IAiM"},
+{"s":"Tuyo","a":"Social Club Misfits","t":"Christian hip-hop","v":"p_UJORIuwbM"},
+{"s":"Que lo Que","a":"Social Club Misfits","t":"Christian hip-hop","v":"oevmTzZg8XM"},
+{"s":"Pop Out Revenge","a":"Social Club Misfits","t":"Christian hip-hop","v":"_KwEzrERcCc"},
+{"s":"Testify","a":"Social Club Misfits","t":"Christian hip-hop","v":"0hgdGgPp2hQ"},
+{"s":"Who That Is","a":"Social Club Misfits & DJ Laz","t":"Christian","v":"usr2zNzfc3g"},
+{"s":"Courage","a":"Social Club Misfits","t":"Christian hip-hop","v":"cKJ8hlEmEB4"},
+{"s":"Not Too Far","a":"GAWVI","t":"Christian hip-hop","v":"SpSVAzPkwNM"},
+{"s":"Cumbia","a":"GAWVI","t":"Christian dance / electronic","v":"t09lYOU53NU"},
+{"s":"God Speed","a":"GAWVI","t":"Christian dance / electronic","v":"bRkQcNakNRU"},
+{"s":"With You","a":"GAWVI","t":"Christian hip-hop","v":"Lu2C1Ep3MZ8"},
+{"s":"A Thousand Years","a":"The Piano Guys","t":"Instrumental / cinematic","v":"QgaTQ5-XfMM"},
+{"s":"Perfect","a":"The Piano Guys","t":"Instrumental / cinematic","v":"KLeiK0whCdY"},
+{"s":"The Cello Song","a":"The Piano Guys","t":"Instrumental / cinematic","v":"Ry4BzonlVlw"},
+{"s":"Over the Rainbow / Simple Gifts","a":"The Piano Guys","t":"Instrumental / cinematic","v":"jzF_y039slk"},
+{"s":"A Sky Full of Stars","a":"The Piano Guys","t":"Instrumental / cinematic","v":"qrHFg47Mopk"},
+{"s":"Someone You Loved","a":"The Piano Guys","t":"Instrumental / cinematic","v":"qMG1BXo8Asg"},
+{"s":"Crystallize","a":"Lindsey Stirling","t":"Instrumental / cinematic","v":"aHjpOzsQ9YI"},
+{"s":"All of Me","a":"The Piano Guys","t":"Instrumental / cinematic","v":"9fAZIQ-vpdw"},
+{"s":"A Million Dreams","a":"The Piano Guys","t":"Instrumental / cinematic","v":"xeQnXe6DLtM"},
+{"s":"Elements","a":"Lindsey Stirling","t":"Instrumental / cinematic","v":"sf6LD2B_kDQ"},
+{"s":"Shadows","a":"Lindsey Stirling","t":"Instrumental / cinematic","v":"JGCsyshUU-A"},
+{"s":"Pirates of the Caribbean","a":"2CELLOS","t":"Instrumental / cinematic","v":"Xj3gU3jACe8"},
+{"s":"Smooth Criminal","a":"2CELLOS","t":"Instrumental / cinematic","v":"Mx0xCI1jaUM"},
+{"s":"Seven Nation Army","a":"2CELLOS","t":"Instrumental / cinematic","v":"DMTPHiDcIyU"},
+{"s":"Eye of the Tiger","a":"2CELLOS","t":"Instrumental / cinematic","v":"l8KpjxesjsU"},
+{"s":"Hallelujah","a":"2CELLOS","t":"Instrumental / cinematic","v":"Z3649dq6boA"},
+{"s":"Celloverse","a":"2CELLOS","t":"Instrumental / cinematic","v":"IPeo_X7hVe8"},
+{"s":"Electrodoodle","a":"Kevin MacLeod","t":"Instrumental / cinematic","v":"YO2fBE-4rYI"},
+{"s":"Pixel Peeker Polka - faster","a":"Kevin MacLeod","t":"Instrumental / cinematic","v":"XosfAzrpjWQ"},
+{"s":"Cipher","a":"Kevin MacLeod","t":"Instrumental / cinematic","v":"UiHkZTeXrcA"},
+{"s":"Carefree","a":"Kevin MacLeod","t":"Instrumental / cinematic","v":"sMcWOaJFuw0"},
+{"s":"Local Forecast","a":"Kevin MacLeod","t":"Instrumental / cinematic","v":"MIb5eknCKSA"},
+{"s":"Jaunty Gumption","a":"Kevin MacLeod","t":"Instrumental / cinematic","v":"pvQ8ZVjFGWY"},
+{"s":"Wallpaper","a":"Kevin MacLeod","t":"Instrumental / cinematic","v":"wNjJiZk7H28"},
+{"s":"New Friendly","a":"Kevin MacLeod","t":"Instrumental / cinematic","v":"IyWjj_sL0PQ"},
+{"s":"Girls Like You","a":"Vitamin String Quartet","t":"Instrumental / cinematic","v":"ab2NulEEaLE"},
+{"s":"Lose Control","a":"Vitamin String Quartet","t":"Instrumental / cinematic","v":"c3f_HwXFlts"},
+{"s":"Dancing On My Own","a":"Vitamin String Quartet","t":"Instrumental / cinematic","v":"Kf6Wlr7zD1A"},
+{"s":"Sweet Child O' Mine","a":"Vitamin String Quartet","t":"Instrumental / cinematic","v":"6V53A_05bHc"},
+{"s":"Can't Help Falling In Love","a":"Vitamin String Quartet","t":"Instrumental / cinematic","v":"UjayVdJ3p9Q"},
+{"s":"Just the Way You Are","a":"Vitamin String Quartet","t":"Instrumental / cinematic","v":"o9o8YYwuwv4"},
+{"s":"Jack Sparrow","a":"Hans Zimmer","t":"Instrumental / cinematic","v":"JZeNYaTmVP4"},
+{"s":"Victory","a":"Two Steps From Hell & Thomas Bergersen","t":"Instrumental / cinematic","v":"hKRUPYrAQoE"},
+{"s":"Heart of Courage","a":"Thomas Bergersen & Two Steps From Hell","t":"Instrumental / cinematic","v":"nt9WCnEMdos"},
+{"s":"Protectors of the Earth","a":"Thomas Bergersen & Two Steps From Hell","t":"Instrumental / cinematic","v":"x5Q_TSNk-p4"},
+{"s":"Strength of a Thousand Men","a":"Thomas Bergersen & Two Steps From Hell","t":"Instrumental / cinematic","v":"jIxas0a-KgM"},
+{"s":"Star Sky","a":"Two Steps From Hell & Thomas Bergersen","t":"Instrumental / cinematic","v":"pICAha0nsb0"},
+{"s":"Blackheart","a":"Two Steps From Hell","t":"Instrumental / cinematic","v":"vbttZVTSJRU"},
+{"s":"Never Back Down","a":"Two Steps From Hell & Thomas Bergersen","t":"Instrumental / cinematic","v":"uZTkg8GGEOo"},
+{"s":"Freedom Fighters","a":"Thomas Bergersen & Two Steps From Hell","t":"Instrumental / cinematic","v":"YP1QHVNHMAE"},
+{"s":"The Syncopated Clock","a":"Leroy Anderson","t":"Instrumental / cinematic","v":"lSeqBGlpj4w"},
+{"s":"Blue Tango","a":"Leroy Anderson","t":"Instrumental / cinematic","v":"MAXNIar0fhY"}];
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim();
+const KEY='ch16-playlist-v1',ALL=new Map();BASE.forEach((s,i)=>{s.k='b'+i;ALL.set(s.k,s)});BANK.forEach(s=>{s.k='y'+s.v});
+const fresh=()=>({order:BASE.map(s=>s.k),hidden:[],gone:[],extra:{},vid:{}});
+const clean=d=>{const o=fresh();if(!d||!Array.isArray(d.order))return o;const ex={};for(const[k,s]of Object.entries(d.extra||{}))if(s&&typeof s.s==='string')ex[k]={k,s:s.s.slice(0,150),a:String(s.a||'').slice(0,150),t:String(s.t||'').slice(0,60),v:/^[\w-]{11}$/.test(s.v)?s.v:'',p:/^https:\/\/[\w.-]+\.apple\.com\//.test(s.p)?s.p:'',i:/^https:\/\/[\w.-]+\.mzstatic\.com\//.test(s.i)?s.i:''};
+ const ok=k=>ex[k]||ALL.get(k),u=a=>[...new Set((a||[]).filter(ok))];const r={extra:ex,order:u(d.order),hidden:u(d.hidden),gone:u(d.gone),vid:{}};for(const[k,v]of Object.entries(d.vid||{}))if(ok(k)&&/^[\w-]{11}$/.test(v))r.vid[k]=v;
+ r.hidden=r.hidden.filter(k=>!r.order.includes(k));for(const k of o.order)if(![...r.order,...r.hidden,...r.gone].includes(k))r.order.push(k);return r};
+let S;try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch{S=fresh()}
+let past=[],cur=null,curList='list',found=[],shared=null;
+const get=k=>{const s=S.extra[k]||ALL.get(k);return s&&{...s,v:S.vid[k]||s.v}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{toast('This browser is not saving changes')}};
+const act=f=>{past.push(JSON.stringify(S));if(past.length>40)past.shift();f();save();draw()};
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('s');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('s'),2600)};
+const shown=()=>{const q=norm($('lf').value),t=$('tf').value;return S.order.filter(k=>{const s=get(k);return(!t||(t==='*c'?s.c:t==='*s'?s.r:s.t===t))&&(!q||norm(s.s+' '+s.a+' '+s.t).includes(q))})};
+function draw(){
+ const types=[...new Set(S.order.map(k=>get(k).t))],tv=$('tf').value;
+ $('tf').innerHTML='<option value="">All types</option><option value="*s">★ Priority songs</option><option value="*c">🪑 Musical Chairs</option>'+types.map(t=>`<option>${esc(t)}</option>`).join('');$('tf').value=tv;if($('tf').selectedIndex<0)$('tf').value='';
+ $('cnt').textContent=S.order.length+' songs';
+ $('tb').innerHTML=shown().map(k=>{const s=get(k),n=S.order.indexOf(k)+1,nm=esc(s.s);return`<tr data-k="${esc(k)}"${cur&&cur.k===k?' class="on"':''}><td class="o"><button class="grip" aria-label="Drag ${nm} to reorder">⠿</button><input class="num" inputmode="numeric" value="${n}" aria-label="Order for ${nm}"></td><td class="t">${esc(s.t)}</td><td class="s">${nm}${s.r?' <span class="star" title="Priority song">★</span>':''}${s.c?' <span role="img" title="Used in Musical Chairs" aria-label="Used in Musical Chairs">🪑</span>':''}</td><td class="a">${esc(s.a)}</td><td class="l"><button class="pri" data-play aria-label="Play ${nm}">▶ <span>${s.v?'Play':'Preview'}</span></button> <button class="ico" data-hide aria-label="Hide ${nm}" title="Hide this song">✕</button></td></tr>`}).join('')||'<tr><td colspan="5">No songs match this filter.</td></tr>';
+ $('hs').textContent=`Hidden songs (${S.hidden.length})`;$('hl').innerHTML=S.hidden.map(k=>{const s=get(k);return`<li data-k="${esc(k)}"><div><b>${esc(s.s)}</b><small>${esc(s.a)}</small></div><button data-back>Put back</button><button data-del>Remove</button></li>`}).join('');
+ $('undo').disabled=!past.length}
+/* player */
+let yt=null,ytReady=false,want=null;const aud=$('aud');
+function loadYT(){if(window.YT||$('ytapi'))return;const s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{s.remove();$('pm').textContent='YouTube could not load. Check the internet connection.'};document.head.append(s)}
+function mk(v){$('ytbox').innerHTML='<div id="yt"></div>';ytReady=false;yt=new YT.Player('yt',{videoId:v,playerVars:{autoplay:1,playsinline:1,rel:0},events:{onReady:e=>{ytReady=true;if(want&&want!==v)e.target.loadVideoById(want);else e.target.playVideo()},onStateChange:e=>{$('pp').textContent=e.data===1?'⏸':'▶';if(e.data===1)$('pm').textContent='';if(e.data===0)ended()},onError:()=>{$('pm').textContent='This video will not play here. Press Change video to use another one, or ⏭ to skip.'}}})}
+window.onYouTubeIframeAPIReady=()=>{if(want)mk(want)};
+const ended=()=>{if($('auto').checked&&curList==='list')step(1)};
+function play(s,where){cur=s;curList=where;$('nt').textContent=s.s;$('na').textContent=[s.a,s.t].filter(Boolean).join(' · ');$('fix').hidden=where!=='list';$('pm').textContent='';$('idle').hidden=true;aud.pause();$('screen').querySelector('img')?.remove();
+ if(s.v){$('ytbox').hidden=false;want=s.v;if(ytReady)yt.loadVideoById(s.v);else if(window.YT&&YT.Player){if(!yt)mk(s.v)}else loadYT()}
+ else{want=null;if(ytReady)yt.stopVideo();$('ytbox').hidden=true;if(s.i){const im=new Image();im.src=s.i;im.alt='';$('screen').append(im)}aud.src=s.p;aud.play().catch(()=>{$('pm').textContent='The preview could not play.'});$('pm').textContent=where==='list'?'30-second preview. To play the full song, press Change video and paste its YouTube link.':'30-second preview. Add it to your list, then you can paste its YouTube link to play the full song.'}
+ document.querySelectorAll('#tb tr').forEach(r=>r.classList.toggle('on',where==='list'&&r.dataset.k===s.k))}
+aud.onplay=()=>$('pp').textContent='⏸';aud.onpause=()=>$('pp').textContent='▶';aud.onended=ended;
+function step(d){const l=shown();if(!l.length)return;const i=cur?l.indexOf(cur.k):-1,n=i<0?0:i+d;if(n<0||n>=l.length){$('pm').textContent='End of the list.';return}play(get(l[n]),'list')}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('pp').onclick=()=>{if(!cur)return step(1);if(cur.v){if(ytReady)yt.getPlayerState()===1?yt.pauseVideo():yt.playVideo()}else aud.paused?aud.play():aud.pause()};
+const vidOf=u=>(String(u).trim().match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})(?![\w-])/)||String(u).trim().match(/^([\w-]{11})$/)||[])[1];
+$('fix').onclick=()=>{$('pm').innerHTML='<form class="row" id="vf"><input id="vu" placeholder="Paste a YouTube link" aria-label="YouTube link" style="flex:1"><button class="pri">Use it</button></form>';$('vu').focus();$('vf').onsubmit=e=>{e.preventDefault();const v=vidOf($('vu').value);if(!v)return toast('That is not a YouTube video link');const k=cur.k;act(()=>{S.vid[k]=v});play(get(k),'list');toast('Video changed')}};
+/* list actions */
+$('tb').onclick=e=>{const r=e.target.closest('tr[data-k]');if(!r)return;const k=r.dataset.k;if(e.target.closest('[data-play]'))play(get(k),'list');if(e.target.closest('[data-hide]')){act(()=>{S.order=S.order.filter(x=>x!==k);S.hidden.unshift(k)});toast('Hidden. Undo, or find it under Hidden songs')}};
+$('hl').onclick=e=>{const k=e.target.closest('li')?.dataset.k;if(!k)return;if(e.target.closest('[data-back]'))act(()=>{S.hidden=S.hidden.filter(x=>x!==k);S.order.push(k)});if(e.target.closest('[data-del]'))act(()=>{S.hidden=S.hidden.filter(x=>x!==k);if(S.extra[k])delete S.extra[k];else S.gone.push(k)})};
+const move=(k,to)=>act(()=>{S.order=S.order.filter(x=>x!==k);S.order.splice(to,0,k)});
+$('tb').onchange=e=>{if(!e.target.matches('.num'))return;const k=e.target.closest('tr').dataset.k,n=parseInt(e.target.value,10);if(!(n>0))return draw();move(k,Math.min(n,S.order.length)-1)};
+$('tb').addEventListener('keydown',e=>{if(!e.target.matches('.grip')||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();const k=e.target.closest('tr').dataset.k,i=S.order.indexOf(k),j=i+(e.key==='ArrowUp'?-1:1);if(j<0||j>=S.order.length)return;move(k,j);[...$('tb').rows].find(r=>r.dataset.k===k)?.querySelector('.grip').focus()});
+$('tb').addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g||e.button)return;e.preventDefault();const row=g.closest('tr'),k=row.dataset.k;let y=e.clientY,x=e.clientX,over=null,low=false,raf;row.classList.add('drag');
+ const mark=()=>{document.querySelectorAll('.up,.dn').forEach(r=>r.classList.remove('up','dn'));const r=document.elementFromPoint(x,y)?.closest('#tb tr[data-k]');over=r&&r!==row?r:null;if(over){const b=over.getBoundingClientRect();low=y>b.top+b.height/2;over.classList.add(low?'dn':'up')}};
+ const loop=()=>{const top=document.querySelector('.player').getBoundingClientRect().bottom;if(y<top+50)scrollBy(0,-14);else if(y>innerHeight-60)scrollBy(0,14);mark();raf=requestAnimationFrame(loop)};loop();
+ const mv=v=>{x=v.clientX;y=v.clientY},end=v=>{cancelAnimationFrame(raf);removeEventListener('pointermove',mv);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);const o=over,l=low;row.classList.remove('drag');document.querySelectorAll('.up,.dn').forEach(r=>r.classList.remove('up','dn'));if(v.type==='pointerup'&&o){const rest=S.order.filter(q=>q!==k);move(k,rest.indexOf(o.dataset.k)+(l?1:0))}};
+ addEventListener('pointermove',mv);addEventListener('pointerup',end);addEventListener('pointercancel',end)});
+$('lf').oninput=$('tf').onchange=draw;
+$('undo').onclick=()=>{if(past.length){S=clean(JSON.parse(past.pop()));save();draw()}};
+/* search */
+const OKG=/christian|gospel|worship|praise|^ccm|instrumental|^classical$|orchestral|new age/i,OKA=/^(hans zimmer|john williams|two steps from hell|alan silvestri|john powell|the piano guys|2cellos|vitamin string quartet)$/i,OK=x=>OKG.test(x.primaryGenreName)||OKA.test(x.artistName);let sn=0;
+const apple=(term,attr)=>new Promise((res,rej)=>{const cb='ap'+Date.now()+(sn++),s=document.createElement('script'),fin=()=>{clearTimeout(t);s.remove();window[cb]=()=>{}},t=setTimeout(()=>{fin();rej()},9000);window[cb]=d=>{fin();res(d.results||[])};s.onerror=()=>{fin();rej()};s.src='https://itunes.apple.com/search?media=music&entity=song&country=US&explicit=No&limit=60&term='+encodeURIComponent(term)+(attr?'&attribute='+attr:'')+'&callback='+cb;document.head.append(s)});
+let job=0;
+async function search(){const q=norm($('q').value),by=$('by').value,only=$('only').checked,me=++job;if(!q){found=[];$('res').innerHTML='';$('sm').textContent='';return}
+ const w=q.split(' '),hit=s=>{const h=' '+norm(by==='song'?s.s:by==='artist'?s.a:by==='type'?s.t:s.s+' '+s.a+' '+s.t);return w.every(x=>h.includes(' '+x))};
+ const full=[...BASE,...BANK].filter(hit).slice(0,60);found=full;$('sm').textContent='Searching for more…';list(full,[]);let more=[],fail='';
+ try{const r=await apple($('q').value.trim(),{song:'songTerm',artist:'artistTerm',type:'genreIndex'}[by]);if(me!==job)return;const seen=new Set(full.map(s=>norm(s.s)+'|'+norm(s.a).split(' ')[0]));
+  for(const x of r){if(!x.previewUrl||x.trackExplicitness==='explicit'||(only&&!OK(x)))continue;const id=norm(x.trackName)+'|'+norm(x.artistName).split(' ')[0];if(seen.has(id))continue;seen.add(id);more.push({k:'i'+x.trackId,s:x.trackName,a:x.artistName,t:x.primaryGenreName,v:'',p:x.previewUrl,i:(x.artworkUrl100||'').replace('100x100','400x400')})}}catch{fail=' The wider music search did not answer, so only the built-in library is shown.'}
+ if(me!==job)return;found=[...full,...more];$('sm').textContent=(found.length?`${found.length} songs found.`:'No songs found. Try fewer words, or untick the music filter.')+fail;list(full,more)}
+function list(a,b){const li=s=>{const has=S.order.includes(s.k)||S.hidden.includes(s.k);return`<li data-k="${esc(s.k)}"><button class="ico pri" data-play aria-label="Play ${esc(s.s)}">▶</button><div><b>${esc(s.s)}</b><small>${esc(s.a)} · ${esc(s.t)}</small></div><button data-add${has?' disabled':''}>${S.hidden.includes(s.k)?'Hidden':has?'In list':'+ Add'}</button></li>`};
+ $('res').innerHTML=(a.length?'<li class="hd">Full songs</li>'+a.map(li).join(''):'')+(b.length?'<li class="hd">More songs (30-second previews)</li>'+b.map(li).join(''):'')}
+$('sf').onsubmit=e=>{e.preventDefault();search()};$('only').onchange=search;$('by').onchange=search;
+$('res').onclick=e=>{const k=e.target.closest('li')?.dataset.k,s=found.find(x=>x.k===k);if(!s)return;if(e.target.closest('[data-play]'))play(s,'search');const b=e.target.closest('[data-add]');if(b){act(()=>{if(ALL.has(k))S.gone=S.gone.filter(x=>x!==k);else S.extra[k]={k,s:s.s,a:s.a,t:s.t,v:s.v,p:s.p||'',i:s.i||''};S.order.push(k)});b.disabled=true;b.textContent='In list';toast('Added as song '+S.order.length)}};
+/* share */
+const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+$('share').onclick=async()=>{const u=location.href.split('#')[0]+'#l='+enc(S);try{await navigator.clipboard.writeText(u);toast('Link copied. Paste it in a text or email')}catch{$('pm').innerHTML='<input readonly style="width:100%" aria-label="Link to your list">';const i=$('pm').firstChild;i.value=u;i.select()}};
+const inLink=()=>{const m=location.hash.match(/^#l=(.+)/);if(!m)return;try{shared=clean(dec(m[1]));$('ban').hidden=false}catch{toast('That shared link is incomplete')}};
+$('useS').onclick=()=>{act(()=>{S=shared});$('ban').hidden=true;history.replaceState(null,'',location.pathname);toast('Shared list loaded')};$('keepM').onclick=()=>{$('ban').hidden=true;history.replaceState(null,'',location.pathname)};
+addEventListener('hashchange',inLink);inLink();draw();
+}
+</script>
+</body>
+</html>
