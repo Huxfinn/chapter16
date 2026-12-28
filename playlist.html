@@ -62,6 +62,13 @@ thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-colum
 td{border:0;padding:1px 4px}td.o{grid-row:1/4;width:auto;align-self:center}td.l{grid-row:1/4;grid-column:3;width:auto;align-self:center}td.t{grid-column:2;grid-row:3;font-size:13px;color:var(--mute)}td.s{grid-column:2;grid-row:1}td.a{grid-column:2;grid-row:2;font-size:14px}
 .grip{width:32px}.num{width:44px}.l .pri span{display:none}.l .pri{width:44px;padding:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.srt{border:0;background:none;color:var(--deep);padding:0 4px;justify-content:flex-start;min-height:40px;font-size:15px;width:100%}.srt span{font-size:13px;color:var(--rose)}
+.flt{width:100%;min-height:40px;padding:4px 10px;border-radius:10px;font-size:14px;justify-content:space-between;white-space:nowrap;overflow:hidden}.flt.on{border-color:var(--rose);background:var(--rose);color:var(--on)}
+th{vertical-align:top}th.lk{padding-top:18px}
+#pop{position:absolute;z-index:8;width:300px;max-width:calc(100vw - 16px);background:var(--card);border:2px solid var(--rose);border-radius:16px;padding:10px;box-shadow:0 16px 34px -14px #000}
+#pop input[type=search]{width:100%}#pop .row{margin:8px 0}#pop .row button{flex:1;padding:6px 8px;font-size:14px}
+.opts{max-height:270px;overflow:auto}.opts label{display:flex;gap:10px;align-items:center;min-height:40px;padding:2px 4px;cursor:pointer}.opts label span{flex:1;overflow-wrap:anywhere}.opts input{min-height:0;width:20px;height:20px;flex:none;accent-color:var(--rose)}.opts small{color:var(--mute)}
+@media(max-width:700px){thead{display:block}thead tr{grid-template-columns:1fr 1fr;padding:6px;border:0;background:var(--blush);border-radius:14px 14px 0 0}th{padding:4px;border-radius:0!important}th.lk{display:none}}
 </style>
 </head>
 <body>
@@ -82,11 +89,13 @@ td{border:0;padding:1px 4px}td.o{grid-row:1/4;width:auto;align-self:center}td.l{
 <p class="mute" id="sm" role="status"></p><ul class="res" id="res"></ul></section>
 
 <section><h2>Party playlist <span id="cnt" class="mute"></span></h2>
-<div class="row"><input type="search" id="lf" placeholder="Filter this list" aria-label="Filter the playlist" style="flex:1 1 180px"><select id="tf" aria-label="Show type"></select><button id="share">Copy link to my list</button><button id="undo" disabled>Undo</button></div>
-<p class="mute">🪑 = used in Musical Chairs. ★ = priority party song. Drag ⠿ to reorder, or type a new number. Changes are saved on this device; use Copy link to send your list to someone else.</p>
-<table><thead><tr><th>Order</th><th>Type</th><th>Song</th><th>Artist</th><th>Link</th></tr></thead><tbody id="tb"></tbody></table>
+<div class="row"><input type="search" id="lf" placeholder="Filter this list" aria-label="Filter the playlist" style="flex:1 1 180px"><select id="tf" aria-label="Show songs"></select><button id="share">Copy link to my list</button><button id="undo" disabled>Undo</button></div>
+<div class="row" id="sbar" hidden style="margin-top:8px"><span id="sinfo" class="mute" role="status"></span><button id="keepSort" class="pri">Save this as my order</button><button id="clrSort">Clear sort</button><button id="clrFlt">Clear picks</button></div>
+<p class="mute">🪑 = used in Musical Chairs. ★ = priority party song. Drag ⠿ to reorder, or type a new number. Press a column name to sort by it, then another to sort within that. Use the box under each name to pick items. Changes are saved on this device; use Copy link to send your list to someone else.</p>
+<table><thead><tr><th data-c="o" aria-sort="none"><button class="srt" data-sort="o">Order <span></span></button><button class="flt" data-flt="o" aria-haspopup="dialog" aria-expanded="false" aria-label="Pick order">All ▾</button></th><th data-c="t" aria-sort="none"><button class="srt" data-sort="t">Type <span></span></button><button class="flt" data-flt="t" aria-haspopup="dialog" aria-expanded="false" aria-label="Pick type">All ▾</button></th><th data-c="s" aria-sort="none"><button class="srt" data-sort="s">Song <span></span></button><button class="flt" data-flt="s" aria-haspopup="dialog" aria-expanded="false" aria-label="Pick song">All ▾</button></th><th data-c="a" aria-sort="none"><button class="srt" data-sort="a">Artist <span></span></button><button class="flt" data-flt="a" aria-haspopup="dialog" aria-expanded="false" aria-label="Pick artist">All ▾</button></th><th class="lk">Link</th></tr></thead><tbody id="tb"></tbody></table>
 <details id="hd"><summary id="hs"></summary><ul class="res" id="hl"></ul></details></section>
 </main>
+<div id="pop" role="dialog" hidden></div>
 <div id="toast" role="status"></div>
 <script>
 {
@@ -509,14 +518,34 @@ const get=k=>{const s=S.extra[k]||ALL.get(k);return s&&{...s,v:S.vid[k]||s.v}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{toast('This browser is not saving changes')}};
 const act=f=>{past.push(JSON.stringify(S));if(past.length>40)past.shift();f();save();draw()};
 let tt;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('s');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('s'),2600)};
-const shown=()=>{const q=norm($('lf').value),t=$('tf').value;return S.order.filter(k=>{const s=get(k);return(!t||(t==='*c'?s.c:t==='*s'?s.r:s.t===t))&&(!q||norm(s.s+' '+s.a+' '+s.t).includes(q))})};
+const NAMES={o:'Order',t:'Type',s:'Song',a:'Artist'},picks={o:new Set,t:new Set,s:new Set,a:new Set};let sorts=[];
+const val=(k,c)=>c==='o'?String(S.order.indexOf(k)+1):get(k)[c]||'(blank)';
+const cmp=(x,y)=>x.localeCompare(y,'en',{numeric:true,sensitivity:'base'});
+const passes=(skip)=>{const q=norm($('lf').value),t=$('tf').value;return S.order.filter(k=>{const s=get(k);return(!t||(t==='*c'?s.c:s.r))&&(!q||norm(s.s+' '+s.a+' '+s.t).includes(q))&&Object.keys(picks).every(c=>c===skip||!picks[c].size||picks[c].has(val(k,c)))})};
+const sorted=l=>{if(!sorts.length)return l;const m=new Map(l.map(k=>[k,sorts.map(x=>val(k,x.c))]));return[...l].sort((x,y)=>{for(let i=0;i<sorts.length;i++){const d=cmp(m.get(x)[i],m.get(y)[i])*sorts[i].d;if(d)return d}return S.order.indexOf(x)-S.order.indexOf(y)})};
+const shown=()=>sorted(passes());
 function draw(){
- const types=[...new Set(S.order.map(k=>get(k).t))],tv=$('tf').value;
- $('tf').innerHTML='<option value="">All types</option><option value="*s">★ Priority songs</option><option value="*c">🪑 Musical Chairs</option>'+types.map(t=>`<option>${esc(t)}</option>`).join('');$('tf').value=tv;if($('tf').selectedIndex<0)$('tf').value='';
- $('cnt').textContent=S.order.length+' songs';
- $('tb').innerHTML=shown().map(k=>{const s=get(k),n=S.order.indexOf(k)+1,nm=esc(s.s);return`<tr data-k="${esc(k)}"${cur&&cur.k===k?' class="on"':''}><td class="o"><button class="grip" aria-label="Drag ${nm} to reorder">⠿</button><input class="num" inputmode="numeric" value="${n}" aria-label="Order for ${nm}"></td><td class="t">${esc(s.t)}</td><td class="s">${nm}${s.r?' <span class="star" title="Priority song">★</span>':''}${s.c?' <span role="img" title="Used in Musical Chairs" aria-label="Used in Musical Chairs">🪑</span>':''}</td><td class="a">${esc(s.a)}</td><td class="l"><button class="pri" data-play aria-label="Play ${nm}">▶ <span>${s.v?'Play':'Preview'}</span></button> <button class="ico" data-hide aria-label="Hide ${nm}" title="Hide this song">✕</button></td></tr>`}).join('')||'<tr><td colspan="5">No songs match this filter.</td></tr>';
+ const tv=$('tf').value,vis=shown();
+ $('tf').innerHTML='<option value="">All songs</option><option value="*s">★ Priority songs</option><option value="*c">🪑 Musical Chairs</option>';$('tf').value=tv;if($('tf').selectedIndex<0)$('tf').value='';
+ $('cnt').textContent=vis.length<S.order.length?`${vis.length} of ${S.order.length} songs`:S.order.length+' songs';heads();
+ $('tb').innerHTML=vis.map(k=>{const s=get(k),n=S.order.indexOf(k)+1,nm=esc(s.s);return`<tr data-k="${esc(k)}"${cur&&cur.k===k?' class="on"':''}><td class="o"><button class="grip" aria-label="Drag ${nm} to reorder"${sorts.length?' disabled title="Clear the sort to drag songs"':''}>⠿</button><input class="num" inputmode="numeric" value="${n}" aria-label="Order for ${nm}"></td><td class="t">${esc(s.t)}</td><td class="s">${nm}${s.r?' <span class="star" title="Priority song">★</span>':''}${s.c?' <span role="img" title="Used in Musical Chairs" aria-label="Used in Musical Chairs">🪑</span>':''}</td><td class="a">${esc(s.a)}</td><td class="l"><button class="pri" data-play aria-label="Play ${nm}">▶ <span>${s.v?'Play':'Preview'}</span></button> <button class="ico" data-hide aria-label="Hide ${nm}" title="Hide this song">✕</button></td></tr>`}).join('')||'<tr><td colspan="5">No songs match this filter.</td></tr>';
  $('hs').textContent=`Hidden songs (${S.hidden.length})`;$('hl').innerHTML=S.hidden.map(k=>{const s=get(k);return`<li data-k="${esc(k)}"><div><b>${esc(s.s)}</b><small>${esc(s.a)}</small></div><button data-back>Put back</button><button data-del>Remove</button></li>`}).join('');
  $('undo').disabled=!past.length}
+function heads(){document.querySelectorAll('th[data-c]').forEach(th=>{const c=th.dataset.c,i=sorts.findIndex(x=>x.c===c),x=sorts[i],p=picks[c],f=th.querySelector('.flt');th.setAttribute('aria-sort',x?(x.d>0?'ascending':'descending'):'none');th.querySelector('.srt span').textContent=x?(x.d>0?'▲':'▼')+(sorts.length>1?' '+(i+1):''):'↕';f.textContent=(p.size?(p.size===1?[...p][0]:p.size+' picked'):'All')+' ▾';f.classList.toggle('on',!!p.size)});
+ const np=Object.values(picks).some(p=>p.size);$('sbar').hidden=!sorts.length&&!np;$('sinfo').textContent=sorts.length?'Sorted by '+sorts.map(x=>NAMES[x.c]+(x.d>0?'':' (reversed)')).join(', then ')+'.':'';$('keepSort').hidden=$('clrSort').hidden=!sorts.length;$('clrFlt').hidden=!np}
+document.querySelector('thead').onclick=e=>{const s=e.target.closest('[data-sort]'),f=e.target.closest('[data-flt]');if(s){const c=s.dataset.sort,x=sorts.find(y=>y.c===c);if(!x)sorts.push({c,d:1});else if(x.d>0)x.d=-1;else sorts=sorts.filter(y=>y!==x);draw()}if(f)popC===f.dataset.flt?shut():popup(f.dataset.flt)};
+$('clrSort').onclick=()=>{sorts=[];draw()};$('clrFlt').onclick=()=>{Object.values(picks).forEach(p=>p.clear());shut();draw()};
+$('keepSort').onclick=()=>{act(()=>{S.order=sorted(S.order);sorts=[];picks.o.clear()});toast('Saved as your order. Undo puts it back')};
+let popC=null;const fltBtn=c=>document.querySelector('[data-flt="'+c+'"]');
+function shut(focus){if(!popC)return;const b=fltBtn(popC);b.setAttribute('aria-expanded','false');popC=null;$('pop').hidden=true;if(focus)b.focus()}
+function popup(c){shut();popC=c;const p=$('pop'),b=fltBtn(c),r=b.getBoundingClientRect();b.setAttribute('aria-expanded','true');p.setAttribute('aria-label','Pick '+NAMES[c]);
+ p.innerHTML=`<input type="search" id="pq" placeholder="${c==='o'?'Number or range, like 1-20':'Find in '+NAMES[c].toLowerCase()}" aria-label="Find items to pick"><div class="row"><button id="pall">Pick all shown</button><button id="pnone">Clear</button><button id="pok" class="pri">Done</button></div><div class="opts" id="po"></div>`;p.hidden=false;
+ p.style.top=r.bottom+scrollY+6+'px';p.style.left=Math.max(8,Math.min(r.left,document.documentElement.clientWidth-p.offsetWidth-8))+scrollX+'px';opts();$('pq').oninput=opts;if(matchMedia('(hover:hover)').matches)$('pq').focus({preventScroll:true});
+ $('pall').onclick=()=>{p.querySelectorAll('.opts input').forEach(i=>picks[c].add(i.value));opts();draw()};$('pnone').onclick=()=>{picks[c].clear();opts();draw()};$('pok').onclick=()=>shut(true);
+ $('po').onchange=e=>{e.target.checked?picks[c].add(e.target.value):picks[c].delete(e.target.value);draw()}}
+function opts(){const c=popC,n=new Map();passes(c).forEach(k=>{const v=val(k,c);n.set(v,(n.get(v)||0)+1)});picks[c].forEach(v=>n.has(v)||n.set(v,0));const raw=$('pq').value.trim(),q=norm(raw),m=c==='o'&&raw.match(/^(\d+)\s*(?:-|to)\s*(\d+)$/i);
+ $('po').innerHTML=[...n].filter(([v])=>m?+v>=+m[1]&&+v<=+m[2]:c==='o'&&q?v===q:!q||norm(v).includes(q)).sort((x,y)=>cmp(x[0],y[0])).map(([v,k])=>`<label><input type="checkbox" value="${esc(v)}"${picks[c].has(v)?' checked':''}><span>${esc(v)}</span>${c==='o'?`<small>${esc(S.order[v-1]?get(S.order[v-1]).s:'')}</small>`:k>1?`<small>${k}</small>`:''}</label>`).join('')||'<p class="mute">Nothing matches.</p>'}
+addEventListener('pointerdown',e=>{if(popC&&!e.target.closest('#pop,[data-flt]'))shut()});addEventListener('keydown',e=>{if(e.key==='Escape')shut(true)});addEventListener('resize',()=>{if(popC&&!$('pop').contains(document.activeElement))shut()});
 /* player */
 let yt=null,ytReady=false,want=null;const aud=$('aud');
 function loadYT(){if(window.YT||$('ytapi'))return;const s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{s.remove();$('pm').textContent='YouTube could not load. Check the internet connection.'};document.head.append(s)}
@@ -539,7 +568,7 @@ $('hl').onclick=e=>{const k=e.target.closest('li')?.dataset.k;if(!k)return;if(e.
 const move=(k,to)=>act(()=>{S.order=S.order.filter(x=>x!==k);S.order.splice(to,0,k)});
 $('tb').onchange=e=>{if(!e.target.matches('.num'))return;const k=e.target.closest('tr').dataset.k,n=parseInt(e.target.value,10);if(!(n>0))return draw();move(k,Math.min(n,S.order.length)-1)};
 $('tb').addEventListener('keydown',e=>{if(!e.target.matches('.grip')||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();const k=e.target.closest('tr').dataset.k,i=S.order.indexOf(k),j=i+(e.key==='ArrowUp'?-1:1);if(j<0||j>=S.order.length)return;move(k,j);[...$('tb').rows].find(r=>r.dataset.k===k)?.querySelector('.grip').focus()});
-$('tb').addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g||e.button)return;e.preventDefault();const row=g.closest('tr'),k=row.dataset.k;let y=e.clientY,x=e.clientX,over=null,low=false,raf;row.classList.add('drag');
+$('tb').addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g||e.button||sorts.length)return;e.preventDefault();const row=g.closest('tr'),k=row.dataset.k;let y=e.clientY,x=e.clientX,over=null,low=false,raf;row.classList.add('drag');
  const mark=()=>{document.querySelectorAll('.up,.dn').forEach(r=>r.classList.remove('up','dn'));const r=document.elementFromPoint(x,y)?.closest('#tb tr[data-k]');over=r&&r!==row?r:null;if(over){const b=over.getBoundingClientRect();low=y>b.top+b.height/2;over.classList.add(low?'dn':'up')}};
  const loop=()=>{const top=document.querySelector('.player').getBoundingClientRect().bottom;if(y<top+50)scrollBy(0,-14);else if(y>innerHeight-60)scrollBy(0,14);mark();raf=requestAnimationFrame(loop)};loop();
  const mv=v=>{x=v.clientX;y=v.clientY},end=v=>{cancelAnimationFrame(raf);removeEventListener('pointermove',mv);removeEventListener('pointerup',end);removeEventListener('pointercancel',end);const o=over,l=low;row.classList.remove('drag');document.querySelectorAll('.up,.dn').forEach(r=>r.classList.remove('up','dn'));if(v.type==='pointerup'&&o){const rest=S.order.filter(q=>q!==k);move(k,rest.indexOf(o.dataset.k)+(l?1:0))}};
